@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Muestra Total: archivo, recorrido, laboratorio y espacio en crecimiento."
+    />
+    <title>Muestra Total</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <main class="threshold" aria-labelledby="site-title">
+      <nav class="threshold__nav" aria-label="Modos de exploración">
+        <button class="nav-action" type="button" data-open-index>
+          Índice
+        </button>
+        <button class="nav-action" type="button" data-start-drift>
+          Derivar
+        </button>
+      </nav>
+
+      <header class="title-layer title-layer--first">
+        <h1 id="site-title" class="site-title">Muestra Total</h1>
+      </header>
+
+      <p class="site-title title-layer title-layer--second" aria-hidden="true">
+        Muestra Total
+      </p>
+
+      <figure class="portrait" aria-label="Autorretrato, dibujo a lápiz, 2023">
+        <img
+          src="contenido/media/2023/autorretrato-recorte.png"
+          alt="Autorretrato dibujado a lápiz en 2023: un rostro sonriente con los ojos cerrados."
+          width="1165"
+          height="1653"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+
+      <section class="drift-field" aria-label="Entradas contextuales">
+        <button class="drift-word" type="button" data-x="7" data-y="18">2023</button>
+        <button class="drift-word" type="button" data-x="78" data-y="14">2025</button>
+        <button class="drift-word" type="button" data-x="10" data-y="43">autorretrato</button>
+        <button class="drift-word" type="button" data-x="80" data-y="36">lápiz</button>
+        <button class="drift-word" type="button" data-x="68" data-y="57">investigación</button>
+        <button class="drift-word" type="button" data-x="6" data-y="67">dibujo</button>
+        <button class="drift-word" type="button" data-x="75" data-y="77">identidad</button>
+        <button class="drift-word" type="button" data-x="14" data-y="87">registro</button>
+        <button class="drift-word" type="button" data-x="56" data-y="91">archivo</button>
+      </section>
+
+      <aside class="context-entry" data-context-entry aria-live="polite" hidden>
+        <span class="context-entry__eyebrow">Entrada contextual</span>
+        <strong class="context-entry__word" data-context-word></strong>
+        <button class="context-entry__close" type="button" data-close-context>
+          Volver a la portada
+        </button>
+      </aside>
+
+      <p class="drift-status" data-drift-status aria-live="polite"></p>
+    </main>
+
+    <dialog class="index-panel" data-index-dialog aria-labelledby="index-title">
+      <div class="index-panel__header">
+        <h2 id="index-title">Índice</h2>
+        <button class="index-panel__close" type="button" data-close-index aria-label="Cerrar índice">
+          Cerrar
+        </button>
+      </div>
+
+      <ol class="index-list">
+        <li>
+          <button type="button" data-index-entry="autorretrato">
+            <span>Autorretrato</span>
+            <small>Dibujo a lápiz · 2023</small>
+          </button>
+        </li>
+      </ol>
+
+      <p class="index-panel__note">El índice crecerá junto con el archivo.</p>
+    </dialog>
+
+    <script src="script.js?v=2"></script>
+  </body>
+</html>

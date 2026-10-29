@@ -1,4 +1,5 @@
 import { cp, mkdir, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,7 +31,11 @@ for (const file of publicFiles) {
 }
 
 for (const directory of publicDirectories) {
-  await cp(path.join(projectDirectory, directory), path.join(outputDirectory, directory), {
+  const sourceDirectory = path.join(projectDirectory, directory);
+
+  if (!existsSync(sourceDirectory)) continue;
+
+  await cp(sourceDirectory, path.join(outputDirectory, directory), {
     recursive: true,
   });
 }

@@ -3,3 +3,4 @@ CONTEXTO.md
 node_modules/
 .preview-server.mjs
 .sites-runtime/
+outputs/

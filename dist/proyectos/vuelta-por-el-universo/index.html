@@ -1,0 +1,9129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Vuelta por el universo</title>
+
+<style>
+
+/* =====================================================
+   PALETA GENERAL
+===================================================== */
+
+:root {
+
+  --fondo: #f8ede6;
+
+  --fondo-secundario: #f4e2d8;
+
+  --fondo-panel:
+    rgba(255, 248, 243, .86);
+
+  --texto: #5a3036;
+
+  --texto-suave:
+    rgba(90, 48, 54, .67);
+
+  --texto-muy-suave:
+    rgba(90, 48, 54, .42);
+
+  --linea:
+    rgba(90, 48, 54, .18);
+
+  --linea-fuerte:
+    rgba(90, 48, 54, .34);
+
+  --boton-activo: #63343b;
+
+  --boton-activo-texto:
+    #fff7f2;
+
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+
+  background:
+    var(--fondo);
+
+  color:
+    var(--texto);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  overflow: hidden;
+
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction:
+    column;
+
+  overflow: hidden;
+
+  background:
+    var(--fondo);
+
+}
+
+
+/* =====================================================
+   CABECERA GENERAL
+===================================================== */
+
+.encabezado {
+
+  position: relative;
+
+  z-index: 10000;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    space-between;
+
+  gap: 20px;
+
+  min-height: 62px;
+
+  padding:
+    13px 20px;
+
+  border-bottom:
+    1px solid
+    var(--linea);
+
+  background:
+    rgba(
+      248,
+      237,
+      230,
+      .96
+    );
+
+}
+
+.titulo {
+
+  margin: 0;
+
+  color:
+    var(--texto);
+
+  font-size: 17px;
+
+  font-weight: normal;
+
+  letter-spacing:
+    .08em;
+
+}
+
+.navegacion {
+
+  display: flex;
+
+  gap: 7px;
+
+  flex-wrap: wrap;
+
+}
+
+.boton-espacio {
+
+  padding:
+    8px 13px;
+
+  border:
+    1px solid
+    var(--linea-fuerte);
+
+  border-radius: 4px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      .18
+    );
+
+  color:
+    var(--texto);
+
+  cursor: pointer;
+
+}
+
+.boton-espacio:hover {
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .07
+    );
+
+}
+
+.boton-espacio.activo {
+
+  background:
+    var(--boton-activo);
+
+  color:
+    var(--boton-activo-texto);
+
+  border-color:
+    var(--boton-activo);
+
+}
+
+
+
+/* =====================================================
+   MENÚ / UNIVERSO
+===================================================== */
+
+.menu-universo {
+
+  position: relative;
+
+  flex: 1;
+
+  min-height: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    var(--fondo);
+
+}
+
+.menu-universo.oculto {
+  display: none;
+}
+
+.menu-titulo {
+
+  position: absolute;
+
+  top: 7vh;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  margin: 0;
+
+  width: max-content;
+  max-width: 86vw;
+
+  color:
+    var(--texto);
+
+  font-size:
+    clamp(
+      14px,
+      1.6vw,
+      19px
+    );
+
+  font-weight: normal;
+
+  letter-spacing:
+    .12em;
+
+  text-align: center;
+
+}
+
+.menu-opciones {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap:
+    clamp(
+      22px,
+      4.5vh,
+      48px
+    );
+
+}
+
+.menu-espacio {
+
+  position: relative;
+
+  padding:
+    8px 24px;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color:
+    rgba(
+      90,
+      48,
+      54,
+      .64
+    );
+
+  font-size:
+    clamp(
+      23px,
+      3.2vw,
+      42px
+    );
+
+  font-weight: normal;
+
+  letter-spacing:
+    .07em;
+
+  cursor: pointer;
+
+  transition:
+    color .2s,
+    opacity .2s,
+    transform .2s,
+    text-shadow .25s;
+
+}
+
+.menu-espacio:hover {
+
+  color:
+    var(--texto);
+
+  transform:
+    translateX(3px);
+
+}
+
+.menu-espacio.visitado {
+
+  color:
+    var(--texto);
+
+}
+
+
+/* Mi pieza: capas / superposición */
+
+.menu-espacio[data-espacio="pieza"].visitado {
+
+  text-shadow:
+    4px 4px 0
+    rgba(
+      90,
+      48,
+      54,
+      .10
+    ),
+    8px 8px 0
+    rgba(
+      90,
+      48,
+      54,
+      .055
+    );
+
+}
+
+
+/* Facultad: recorrido */
+
+.menu-espacio[data-espacio="facultad"].visitado::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 72%;
+  height: 1px;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(
+        90,
+        48,
+        54,
+        .38
+      ) 0 4px,
+      transparent 4px 10px
+    );
+
+}
+
+
+/* Casa de Rio: conexión */
+
+.menu-espacio[data-espacio="rio"].visitado::before,
+.menu-espacio[data-espacio="rio"].visitado::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .42
+    );
+
+}
+
+.menu-espacio[data-espacio="rio"].visitado::before {
+
+  left: 3px;
+
+  box-shadow:
+    10px 0 0
+    rgba(
+      90,
+      48,
+      54,
+      .20
+    );
+
+}
+
+.menu-espacio[data-espacio="rio"].visitado::after {
+
+  right: 3px;
+
+  box-shadow:
+    -10px 0 0
+    rgba(
+      90,
+      48,
+      54,
+      .20
+    );
+
+}
+
+
+/* Feria: flujo horizontal */
+
+.menu-espacio[data-espacio="feria"].visitado::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: -8%;
+  top: 57%;
+
+  width: 116%;
+  height: 1px;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(
+        90,
+        48,
+        54,
+        .22
+      ) 16%,
+      rgba(
+        90,
+        48,
+        54,
+        .34
+      ) 50%,
+      rgba(
+        90,
+        48,
+        54,
+        .22
+      ) 84%,
+      transparent
+    );
+
+}
+
+.menu-indicacion {
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 8vh;
+
+  transform:
+    translateX(-50%);
+
+  margin: 0;
+
+  width: max-content;
+  max-width: 80vw;
+
+  color:
+    var(--texto-muy-suave);
+
+  font-size: 11px;
+
+  letter-spacing:
+    .06em;
+
+  text-align: center;
+
+}
+
+.reiniciar-recorrido {
+
+  position: absolute;
+
+  right: 24px;
+  bottom: 22px;
+
+  padding: 6px 8px;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color:
+    var(--texto-muy-suave);
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    color .2s,
+    opacity .25s;
+
+}
+
+.reiniciar-recorrido.disponible {
+
+  opacity: 1;
+
+  pointer-events: auto;
+
+}
+
+.reiniciar-recorrido:hover {
+
+  color:
+    var(--texto);
+
+}
+
+.volver-universo {
+
+  padding:
+    7px 10px;
+
+  border:
+    0;
+
+  background:
+    transparent;
+
+  color:
+    var(--texto-suave);
+
+  cursor: pointer;
+
+  letter-spacing:
+    .03em;
+
+}
+
+.salir-muestra {
+
+  color:
+    var(--texto-suave);
+
+  font-size: 12px;
+
+  letter-spacing: .05em;
+
+  text-decoration: none;
+
+}
+
+.salir-muestra:hover,
+.salir-muestra:focus-visible {
+
+  color:
+    var(--texto);
+
+  text-decoration: underline;
+
+  text-underline-offset: 4px;
+
+}
+
+.salir-muestra-menu {
+
+  position: absolute;
+
+  z-index: 2;
+
+  top: 22px;
+  left: 24px;
+
+}
+
+.identidad-obra {
+
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 18px;
+
+}
+
+.volver-universo:hover {
+
+  color:
+    var(--texto);
+
+}
+
+.oculto-estructura {
+  display: none !important;
+}
+
+
+/* =====================================================
+   ESCENARIO GENERAL
+===================================================== */
+
+.escenario {
+
+  position: relative;
+
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+}
+
+.espacio {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: none;
+
+  overflow: hidden;
+
+}
+
+.espacio.visible {
+  display: block;
+}
+
+.espacio h2 {
+
+  color:
+    var(--texto);
+
+  font-size: 32px;
+
+  font-weight: normal;
+
+}
+
+
+/* =====================================================
+   BOTONES SECUNDARIOS
+===================================================== */
+
+.boton-secundario {
+
+  padding:
+    8px 13px;
+
+  border:
+    1px solid
+    var(--linea-fuerte);
+
+  border-radius: 4px;
+
+  background:
+    rgba(
+      255,
+      250,
+      246,
+      .78
+    );
+
+  color:
+    var(--texto);
+
+  cursor: pointer;
+
+  pointer-events: auto;
+
+}
+
+.boton-secundario:hover {
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .08
+    );
+
+}
+
+
+/* =====================================================
+   AYUDA INFERIOR
+===================================================== */
+
+.ayuda {
+
+  position: relative;
+
+  z-index: 10000;
+
+  flex-shrink: 0;
+
+  margin: 0;
+
+  padding:
+    8px 20px;
+
+  min-height: 32px;
+
+  border-top:
+    1px solid
+    var(--linea);
+
+  background:
+    var(--fondo);
+
+  color:
+    var(--texto-suave);
+
+  font-size: 12px;
+
+}
+
+
+/* =====================================================
+   MI PIEZA
+===================================================== */
+
+#pieza {
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      #fff7f1,
+      #f5e4db 72%
+    );
+
+}
+
+.cabecera-pieza {
+
+  position: absolute;
+
+  z-index: 3000;
+
+  top: 18px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+
+  align-items:
+    flex-start;
+
+  justify-content:
+    space-between;
+
+  gap: 20px;
+
+  pointer-events: none;
+
+}
+
+.cabecera-pieza h2 {
+
+  margin:
+    0 0 5px;
+
+}
+
+.cabecera-pieza p {
+
+  margin: 0;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 14px;
+
+}
+
+.cabecera-pieza button {
+  pointer-events: auto;
+}
+
+.acciones-pieza {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  pointer-events: auto;
+
+}
+
+#sonidoPieza.desactivado {
+
+  opacity: .48;
+
+}
+
+.escenario-pieza {
+
+  position: absolute;
+
+  inset:
+    105px
+    22px
+    20px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    var(--linea);
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(
+        255,
+        255,
+        255,
+        .50
+      ),
+      transparent 70%
+    );
+
+}
+
+.objeto-pieza {
+
+  position: absolute;
+
+  display: block;
+
+  max-width: 75%;
+  max-height: 75%;
+
+  object-fit: contain;
+
+  cursor: grab;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  touch-action: none;
+
+  opacity: .82;
+
+  transition:
+    opacity .15s,
+    filter .15s;
+
+}
+
+.objeto-pieza:hover {
+
+  opacity: .94;
+
+  filter:
+    contrast(1.04);
+
+}
+
+.objeto-pieza.arrastrando {
+
+  opacity: .96;
+
+  filter:
+    contrast(1.08);
+
+  cursor: grabbing;
+
+}
+
+
+/* Huellas temporales de las posiciones anteriores */
+
+.huella-pieza {
+
+  position: absolute;
+
+  display: block;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  opacity: 0;
+
+  filter:
+    grayscale(.18)
+    contrast(.94);
+
+  animation:
+    huellaPiezaDesvanecer
+    4.8s
+    ease-out
+    forwards;
+
+}
+
+@keyframes huellaPiezaDesvanecer {
+
+  0% {
+    opacity: .13;
+  }
+
+  72% {
+    opacity: .075;
+  }
+
+  100% {
+    opacity: 0;
+  }
+
+}
+
+
+/* =====================================================
+   FACULTAD
+===================================================== */
+
+#facultad {
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      #fff8f3,
+      #f1ddd3 75%
+    );
+
+}
+
+.cabecera-facultad {
+
+  position: absolute;
+
+  z-index: 5000;
+
+  top: 18px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  gap: 20px;
+
+  pointer-events: none;
+
+}
+
+.cabecera-facultad h2 {
+
+  margin:
+    0 0 5px;
+
+}
+
+.cabecera-facultad p {
+
+  margin: 0;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 14px;
+
+}
+
+.cabecera-facultad button {
+  pointer-events: auto;
+}
+
+.acciones-facultad {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  pointer-events: auto;
+
+}
+
+#sonidoFacultad.desactivado {
+
+  opacity: .48;
+
+}
+
+.escenario-facultad {
+
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  perspective: 1000px;
+
+  perspective-origin:
+    50% 50%;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      #fff9f5,
+      #f3dfd5 75%
+    );
+
+  cursor: grab;
+
+  touch-action: none;
+
+  outline: none;
+
+
+
+  user-select: none;
+  -webkit-user-select: none;
+
+}
+
+.escenario-facultad.mirando {
+  cursor: grabbing;
+}
+
+.mundo-facultad {
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 0;
+  height: 0;
+
+  transform-style:
+    preserve-3d;
+
+  will-change:
+    transform;
+
+}
+
+.lamina-facultad {
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 380px;
+
+  max-height: 430px;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  opacity: .92;
+
+  border: none;
+
+  background:
+    transparent;
+
+  box-shadow:
+    none;
+
+  backface-visibility:
+    visible;
+
+}
+
+.linea-conexion-facultad {
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  height: 1px;
+
+  transform-origin:
+    0 50%;
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .14
+    );
+
+  pointer-events: none;
+
+  backface-visibility:
+    visible;
+
+}
+
+/* Recorrido dejado por la cámara dentro del espacio */
+
+.huella-facultad {
+
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  margin:
+    -2.5px 0 0 -2.5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .22
+    );
+
+  box-shadow:
+    0 0 10px
+    rgba(
+      90,
+      48,
+      54,
+      .10
+    );
+
+  pointer-events: none;
+
+}
+
+.mira-facultad {
+
+  position: absolute;
+
+  z-index: 4000;
+
+  left: 50%;
+  top: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  margin:
+    -4px 0 0 -4px;
+
+  border:
+    1px solid
+    rgba(
+      90,
+      48,
+      54,
+      .48
+    );
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+}
+
+.instrucciones-facultad {
+
+  position: absolute;
+
+  z-index: 5000;
+
+  left: 22px;
+  bottom: 20px;
+
+  padding:
+    9px 12px;
+
+  background:
+    var(--fondo-panel);
+
+  border:
+    1px solid
+    var(--linea);
+
+  color:
+    var(--texto-suave);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+}
+
+
+/* =====================================================
+   CASA DE RIO
+===================================================== */
+
+#rio {
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      #fff8f4,
+      #f3e0d7 72%
+    );
+
+}
+
+.cabecera-rio {
+
+  position: absolute;
+
+  z-index: 3000;
+
+  top: 18px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  pointer-events: none;
+
+}
+
+.cabecera-rio h2 {
+
+  margin:
+    0 0 5px;
+
+}
+
+.cabecera-rio p {
+
+  margin: 0;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 14px;
+
+}
+
+.cabecera-rio button {
+  pointer-events: auto;
+}
+
+.escenario-rio {
+
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  touch-action: none;
+
+}
+
+.conexiones-rio {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+}
+
+.linea-rio {
+
+  stroke:
+    rgba(
+      90,
+      48,
+      54,
+      .22
+    );
+
+  stroke-width: 1.25;
+
+  transition:
+    stroke .12s linear,
+    stroke-width .12s linear;
+
+}
+
+.nodo-rio {
+
+  position: absolute;
+
+  width: 165px;
+  height: 165px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  cursor: grab;
+
+  touch-action: none;
+
+  user-select: none;
+
+}
+
+.nodo-rio.arrastrando {
+  cursor: grabbing;
+}
+
+.imagen-rio {
+
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  opacity: .88;
+
+}
+
+.nodo-rio:hover
+.imagen-rio {
+
+  opacity: 1;
+
+}
+
+.nodo-rio::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  margin:
+    -3.5px 0 0 -3.5px;
+
+  background:
+    rgba(
+      90,
+      48,
+      54,
+      .58
+    );
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+}
+
+.instrucciones-rio {
+
+  position: absolute;
+
+  z-index: 3000;
+
+  left: 22px;
+  bottom: 20px;
+
+  max-width: 400px;
+
+  padding:
+    9px 12px;
+
+  background:
+    var(--fondo-panel);
+
+  border:
+    1px solid
+    var(--linea);
+
+  color:
+    var(--texto-suave);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  pointer-events: none;
+
+}
+
+
+/* =====================================================
+   FERIA
+===================================================== */
+
+#feria {
+
+  background:
+    #d9d9d6;
+
+}
+
+.cabecera-feria {
+
+  position: absolute;
+
+  z-index: 3000;
+
+  top: 18px;
+  left: 22px;
+  right: 22px;
+
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  pointer-events: none;
+
+}
+
+.cabecera-feria h2 {
+
+  margin:
+    0 0 5px;
+
+}
+
+.cabecera-feria p {
+
+  margin: 0;
+
+  color:
+    var(--texto-suave);
+
+  font-size: 14px;
+
+}
+
+.cabecera-feria button {
+  pointer-events: auto;
+}
+
+.escenario-feria {
+
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  touch-action: none;
+
+}
+
+.puesto-feria {
+
+  position: absolute;
+
+  z-index: 3;
+
+  left: -6%;
+  bottom: 5%;
+
+  width: 112%;
+
+  height: 140px;
+
+  transform: none;
+
+  display: block;
+
+  border:
+    1px solid
+    rgba(120, 96, 78, .18);
+
+  background:
+    #c8bdb2;
+
+  pointer-events: none;
+
+}
+
+.linea-corriente {
+
+  position: absolute;
+
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background:
+
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(
+        90,
+        48,
+        54,
+        .12
+      ),
+      transparent
+    );
+
+  pointer-events: none;
+
+}
+
+.objeto-feria {
+
+  position: absolute;
+
+  z-index: 20;
+
+  width: 150px;
+  height: 185px;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  cursor: grab;
+
+  user-select: none;
+
+  touch-action: none;
+
+}
+
+.objeto-feria.arrastrando {
+
+  z-index: 2000;
+
+  cursor: grabbing;
+
+}
+
+/* Huella del instante en que una imagen fue detenida */
+
+.huella-feria {
+
+  position: absolute;
+
+  z-index: 12;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  opacity: .14;
+
+  filter:
+    grayscale(.18)
+    contrast(.92);
+
+  pointer-events: none;
+
+  transition:
+    opacity 1.4s ease-out;
+
+}
+
+.huella-feria.desvaneciendo {
+  opacity: 0;
+}
+
+.huella-feria img {
+
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+}
+
+.imagen-feria {
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  opacity: .70;
+
+}
+
+.objeto-feria:hover
+.imagen-feria {
+
+  opacity: .80;
+
+}
+
+.instrucciones-feria {
+
+  position: absolute;
+
+  z-index: 3000;
+
+  left: 22px;
+  bottom: 20px;
+
+  max-width: 400px;
+
+  padding:
+    9px 12px;
+
+  background:
+    var(--fondo-panel);
+
+  border:
+    1px solid
+    var(--linea);
+
+  color:
+    var(--texto-suave);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  pointer-events: none;
+
+}
+
+
+/* =====================================================
+   PANTALLAS PEQUEÑAS
+===================================================== */
+
+@media (
+  max-width: 760px
+) {
+
+  .encabezado {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+  }
+
+  .identidad-obra {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .salir-muestra-menu {
+    top: 16px;
+    left: 16px;
+  }
+
+  .navegacion {
+    width: 100%;
+  }
+
+  .boton-espacio {
+    flex: 1;
+  }
+
+  .lamina-facultad {
+    width: 280px;
+  }
+
+  .menu-titulo {
+    top: 6vh;
+  }
+
+  .menu-opciones {
+    gap: 22px;
+  }
+
+  .menu-espacio {
+    font-size: 24px;
+  }
+
+  .reiniciar-recorrido {
+    right: 14px;
+    bottom: 14px;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<section
+  id="menuUniverso"
+  class="menu-universo"
+>
+
+  <a
+    class="salir-muestra salir-muestra-menu"
+    href="../../"
+  >
+    ← Muestra Total
+  </a>
+
+  <h1 class="menu-titulo">
+    VUELTA POR EL UNIVERSO
+  </h1>
+
+
+  <div class="menu-opciones">
+
+    <button
+      class="menu-espacio"
+      data-espacio="pieza"
+    >
+      MI PIEZA
+    </button>
+
+    <button
+      class="menu-espacio"
+      data-espacio="facultad"
+    >
+      FACULTAD
+    </button>
+
+    <button
+      class="menu-espacio"
+      data-espacio="rio"
+    >
+      CASA DE RIO
+    </button>
+
+    <button
+      class="menu-espacio"
+      data-espacio="feria"
+    >
+      FERIA
+    </button>
+
+  </div>
+
+
+  <p class="menu-indicacion">
+    seleccioná un espacio para entrar
+  </p>
+
+
+  <button
+    id="reiniciarRecorrido"
+    class="reiniciar-recorrido"
+  >
+    reiniciar recorrido
+  </button>
+
+</section>
+
+
+<header
+  id="encabezadoObra"
+  class="encabezado oculto-estructura"
+>
+
+  <div class="identidad-obra">
+
+    <a
+      class="salir-muestra"
+      href="../../"
+    >
+      ← Muestra Total
+    </a>
+
+    <h1 class="titulo">
+      VUELTA POR EL UNIVERSO
+    </h1>
+
+  </div>
+
+
+  <button
+    id="volverUniverso"
+    class="volver-universo"
+  >
+    Volver al universo
+  </button>
+
+</header>
+
+
+<main
+  id="escenarioPrincipal"
+  class="escenario oculto-estructura"
+>
+
+
+<!-- =====================================================
+     MI PIEZA
+====================================================== -->
+
+<section
+  id="pieza"
+  class="espacio"
+>
+
+  <div class="cabecera-pieza">
+
+    <div>
+
+      <h2>
+        Mi pieza
+      </h2>
+
+      <p>
+        Mové los objetos, acumulalos
+        y reorganizá las capas.
+      </p>
+
+    </div>
+
+    <div class="acciones-pieza">
+
+      <button
+        id="sonidoPieza"
+        class="boton-secundario"
+        type="button"
+      >
+        Sonido: activado
+      </button>
+
+      <button
+        id="restablecerPieza"
+        class="boton-secundario"
+        type="button"
+      >
+        Restablecer
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div
+    id="escenarioPieza"
+    class="escenario-pieza"
+  >
+
+    <!-- 0 PIEZA (1) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (1).png"
+      alt="Pieza (1)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:39%;
+        top:33%;
+      "
+    >
+
+    <!-- 1 PIEZA (2) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (2).png"
+      alt="Pieza (2)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:48%;
+        top:22%;
+      "
+    >
+
+    <!-- 2 PIEZA (3) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (3).png"
+      alt="Pieza (3)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:53%;
+        top:45%;
+      "
+    >
+
+    <!-- 3 PIEZA (4) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (4).png"
+      alt="Pieza (4)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:28%;
+        top:40%;
+      "
+    >
+
+    <!-- 4 PIEZA (5) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (5).png"
+      alt="Pieza (5)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:37%;
+        top:21%;
+      "
+    >
+
+    <!-- 5 PIEZA (6) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (6).png"
+      alt="Pieza (6)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:45%;
+        top:38%;
+      "
+    >
+
+    <!-- 6 PIEZA (7) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (7).png"
+      alt="Pieza (7)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:24%;
+        top:47%;
+      "
+    >
+
+    <!-- 7 PIEZA (8) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (8).png"
+      alt="Pieza (8)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:58%;
+        top:35%;
+      "
+    >
+
+    <!-- 8 PIEZA (9) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (9).png"
+      alt="Pieza (9)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:34%;
+        top:35%;
+      "
+    >
+
+    <!-- 9 PIEZA (10) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (10).png"
+      alt="Pieza (10)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:52%;
+        top:30%;
+      "
+    >
+
+    <!-- 10 PIEZA (11) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (11).png"
+      alt="Pieza (11)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:11%;
+        top:18%;
+      "
+    >
+
+    <!-- 11 PIEZA (12) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (12).png"
+      alt="Pieza (12)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:65%;
+        top:24%;
+      "
+    >
+
+    <!-- 12 PIEZA (13) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (13).png"
+      alt="Pieza (13)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:70%;
+        top:47%;
+      "
+    >
+
+    <!-- 13 PIEZA (14) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (14).png"
+      alt="Pieza (14)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:10%;
+        top:50%;
+      "
+    >
+
+    <!-- 14 PIEZA (15) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (15).png"
+      alt="Pieza (15)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:62%;
+        top:59%;
+      "
+    >
+
+    <!-- 15 PIEZA (16) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (16).png"
+      alt="Pieza (16)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:76%;
+        top:14%;
+      "
+    >
+
+    <!-- 16 PIEZA (17) -->
+
+    <img
+      class="objeto-pieza"
+      src="assets/pieza/Pieza (17).png"
+      alt="Pieza (17)"
+      draggable="false"
+      loading="lazy"
+      decoding="async"
+      style="
+        left:18%;
+        top:11%;
+      "
+    >
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FACULTAD
+====================================================== -->
+
+<section
+  id="facultad"
+  class="espacio"
+>
+
+  <div class="cabecera-facultad">
+
+    <div>
+
+      <h2>
+        La facultad
+      </h2>
+
+      <p>
+        Un espacio que se conoce recorriéndolo.
+      </p>
+
+    </div>
+
+    <div class="acciones-facultad">
+
+      <button
+        id="sonidoFacultad"
+        class="boton-secundario"
+        type="button"
+      >
+        Sonido: activado
+      </button>
+
+      <button
+        id="restablecerFacultad"
+        class="boton-secundario"
+        type="button"
+      >
+        Volver al inicio
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div
+    id="escenarioFacultad"
+    class="escenario-facultad"
+    tabindex="0"
+  >
+
+    <div
+      id="mundoFacultad"
+      class="mundo-facultad"
+    ></div>
+
+    <div
+      class="mira-facultad"
+    ></div>
+
+    <div
+      class="instrucciones-facultad"
+    >
+
+      <strong>
+        Recorrer
+      </strong>
+
+      <br>
+
+      WASD o flechas para desplazarte.
+
+      <br>
+
+      Q para subir · E para bajar.
+
+      <br>
+
+      Mantené clic y mové el mouse para mirar.
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CASA DE RIO
+====================================================== -->
+
+<section
+  id="rio"
+  class="espacio"
+>
+
+  <div class="cabecera-rio">
+
+    <div>
+
+      <h2>
+        Casa de Rio
+      </h2>
+
+      <p>
+        Todo está conectado.
+      </p>
+
+    </div>
+
+    <button
+      id="restablecerRio"
+      class="boton-secundario"
+    >
+      Restablecer
+    </button>
+
+  </div>
+
+
+  <div
+    id="escenarioRio"
+    class="escenario-rio"
+  >
+
+    <svg
+      id="conexionesRio"
+      class="conexiones-rio"
+    ></svg>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/CHARLY.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/clarita.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/luna.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/pintura.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/RIO.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/VIENTO.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/AIR FRIER.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div class="nodo-rio">
+
+      <img
+        src="assets/rio/CERVEZA.png"
+        class="imagen-rio"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div
+      class="instrucciones-rio"
+    >
+
+      Agarrá una imagen y movela.
+      Las demás reaccionan porque
+      forman parte de la misma constelación.
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FERIA
+====================================================== -->
+
+<section
+  id="feria"
+  class="espacio"
+>
+
+  <div class="cabecera-feria">
+
+    <div>
+
+      <h2>
+        La feria
+      </h2>
+
+      <p>
+        Yo permanezco mientras
+        todo circula alrededor.
+      </p>
+
+    </div>
+
+    <button
+      id="restablecerFeria"
+      class="boton-secundario"
+    >
+      Reiniciar corriente
+    </button>
+
+  </div>
+
+
+  <div
+    id="escenarioFeria"
+    class="escenario-feria"
+  >
+
+    <div
+      class="linea-corriente"
+      style="top:32%;"
+    ></div>
+
+    <div
+      class="linea-corriente"
+      style="top:50%;"
+    ></div>
+
+    <div
+      class="linea-corriente"
+      style="top:68%;"
+    ></div>
+
+
+    <div class="puesto-feria"></div>
+
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/1.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/2.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/3.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/4.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/5.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/6.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/7.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/8.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/9.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+    <div class="objeto-feria">
+
+      <img
+        src="assets/feria/10.png"
+        class="imagen-feria"
+        draggable="false"
+        loading="lazy"
+        decoding="async"
+      >
+
+    </div>
+
+
+    <div
+      class="instrucciones-feria"
+    >
+
+      Agarrá una imagen para detenerla.
+      Cuando la sueltes volverá
+      gradualmente a la corriente.
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<p
+  id="ayuda"
+  class="ayuda oculto-estructura"
+>
+
+  Arrastrá los objetos para reorganizar tu pieza.
+
+</p>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   NAVEGACIÓN / MENÚ
+===================================================== */
+
+let espacioActivo =
+  null;
+
+
+const menuUniverso =
+  document.getElementById(
+    "menuUniverso"
+  );
+
+
+const botonesMenu =
+  document.querySelectorAll(
+    ".menu-espacio"
+  );
+
+
+const encabezadoObra =
+  document.getElementById(
+    "encabezadoObra"
+  );
+
+
+const escenarioPrincipal =
+  document.getElementById(
+    "escenarioPrincipal"
+  );
+
+
+const volverUniverso =
+  document.getElementById(
+    "volverUniverso"
+  );
+
+
+const reiniciarRecorrido =
+  document.getElementById(
+    "reiniciarRecorrido"
+  );
+
+
+const espacios =
+  document.querySelectorAll(
+    ".espacio"
+  );
+
+
+const ayuda =
+  document.getElementById(
+    "ayuda"
+  );
+
+
+const espaciosVisitados =
+  new Set();
+
+
+const textosAyuda = {
+
+  pieza:
+    "Arrastrá los objetos para reorganizar tu pieza.",
+
+  facultad:
+    "WASD para desplazarte · Q subir · E bajar · Mouse para mirar.",
+
+  rio:
+    "Mové una imagen y observá cómo cambia la constelación.",
+
+  feria:
+    "Agarrá una imagen para detenerla. Soltala para devolverla a la corriente."
+
+};
+
+
+
+function actualizarHuellasMenu() {
+
+  botonesMenu.forEach(
+    boton => {
+
+      boton.classList.toggle(
+        "visitado",
+        espaciosVisitados.has(
+          boton.dataset.espacio
+        )
+      );
+
+    }
+  );
+
+
+  reiniciarRecorrido.classList.toggle(
+    "disponible",
+    espaciosVisitados.size > 0
+  );
+
+}
+
+
+
+function mostrarEspacio(
+  nombre
+) {
+
+  espacioActivo =
+    nombre;
+
+
+  espacios.forEach(
+    espacio => {
+
+      espacio.classList.toggle(
+        "visible",
+        espacio.id === nombre
+      );
+
+    }
+  );
+
+
+  ayuda.textContent =
+    textosAyuda[nombre];
+
+
+  if (
+    nombre === "facultad"
+  ) {
+
+    escenarioFacultad.focus();
+
+  }
+
+
+  if (
+    nombre === "rio"
+  ) {
+
+    requestAnimationFrame(
+      inicializarRio
+    );
+
+  }
+
+
+  if (
+    nombre === "feria"
+  ) {
+
+    requestAnimationFrame(
+      inicializarFeria
+    );
+
+  }
+
+}
+
+
+
+function entrarAlEspacio(
+  nombre
+) {
+
+  espaciosVisitados.add(
+    nombre
+  );
+
+
+  actualizarHuellasMenu();
+
+
+  menuUniverso.classList.add(
+    "oculto"
+  );
+
+
+  encabezadoObra.classList.remove(
+    "oculto-estructura"
+  );
+
+
+  escenarioPrincipal.classList.remove(
+    "oculto-estructura"
+  );
+
+
+  ayuda.classList.remove(
+    "oculto-estructura"
+  );
+
+
+  mostrarEspacio(
+    nombre
+  );
+
+}
+
+
+
+function volverAlMenu() {
+
+  detenerSonidoPieza();
+
+
+  detenerSonidoFacultad();
+
+
+  detenerTodosSonidosRio();
+
+
+  detenerTodosSonidosFeria();
+
+
+  espacioActivo =
+    null;
+
+
+  espacios.forEach(
+    espacio => {
+
+      espacio.classList.remove(
+        "visible"
+      );
+
+    }
+  );
+
+
+  encabezadoObra.classList.add(
+    "oculto-estructura"
+  );
+
+
+  escenarioPrincipal.classList.add(
+    "oculto-estructura"
+  );
+
+
+  ayuda.classList.add(
+    "oculto-estructura"
+  );
+
+
+  menuUniverso.classList.remove(
+    "oculto"
+  );
+
+
+  actualizarHuellasMenu();
+
+}
+
+
+
+botonesMenu.forEach(
+  boton => {
+
+    boton.addEventListener(
+      "click",
+      () => {
+
+        entrarAlEspacio(
+          boton.dataset.espacio
+        );
+
+      }
+    );
+
+  }
+);
+
+
+
+volverUniverso.addEventListener(
+  "click",
+  volverAlMenu
+);
+
+
+
+reiniciarRecorrido.addEventListener(
+  "click",
+  () => {
+
+    espaciosVisitados.clear();
+
+    actualizarHuellasMenu();
+
+  }
+);
+
+
+
+/* =====================================================
+   MI PIEZA
+===================================================== */
+
+const escenarioPieza =
+  document.getElementById(
+    "escenarioPieza"
+  );
+
+
+const objetosPieza =
+  Array.from(
+    document.querySelectorAll(
+      ".objeto-pieza"
+    )
+  );
+
+
+
+/* =====================================================
+   TAMAÑO INDIVIDUAL - MI PIEZA
+
+   CAMBIÁ ESTOS VALORES PARA MODIFICAR
+   EL TAMAÑO DE CADA DIBUJO.
+
+   0  Pieza (1)
+   1  Pieza (2)
+   2  Pieza (3)
+   3  Pieza (4)
+   4  Pieza (5)
+   5  Pieza (6)
+   6  Pieza (7)
+   7  Pieza (8)
+   8  Pieza (9)
+   9  Pieza (10)
+   10 Pieza (11)
+   11 Pieza (12)
+   12 Pieza (13)
+   13 Pieza (14)
+   14 Pieza (15)
+   15 Pieza (16)
+   16 Pieza (17)
+===================================================== */
+
+const tamanosPieza = [
+
+  "5%",  // 0 Pieza (1)
+
+  "19%",  // 1 Pieza (2)
+
+  "17%",  // 2 Pieza (3)
+
+  "29%",  // 3 Pieza (4)
+
+  "18%",  // 4 Pieza (5)
+
+  "19%",  // 5 Pieza (6)
+
+  "70%",  // 6 Pieza (7)
+
+  "15%",  // 7 Pieza (8)
+
+  "27%",  // 8 Pieza (9)
+
+  "400%",  // 9 Pieza (10)
+
+  "15%",  // 10 Pieza (11)
+
+  "22%",  // 11 Pieza (12)
+
+  "18%",  // 12 Pieza (13)
+
+  "20%",  // 13 Pieza (14)
+
+  "18%",  // 14 Pieza (15)
+
+  "5%",  // 15 Pieza (16)
+
+  "20%"  // 16 Pieza (17)
+
+];
+
+
+const restablecerPieza =
+  document.getElementById(
+    "restablecerPieza"
+  );
+
+
+const botonSonidoPieza =
+  document.getElementById(
+    "sonidoPieza"
+  );
+
+
+let objetoPiezaActivo =
+  null;
+
+
+let diferenciaPiezaX =
+  0;
+
+
+let diferenciaPiezaY =
+  0;
+
+
+let zPieza =
+  30;
+
+
+/* =====================================================
+   SONIDO REACTIVO - MI PIEZA
+
+   Mi pieza usa solamente un tono generado por Web Audio.
+   No hay ruido, estática ni archivos de audio externos.
+
+   - La velocidad del arrastre modifica la intensidad.
+   - La posición horizontal modifica el tono y el paneo.
+   - Cada imagen tiene una leve diferencia de frecuencia.
+===================================================== */
+
+let sonidoPiezaHabilitado =
+  true;
+
+
+let contextoAudioPieza =
+  null;
+
+
+let osciladorPieza =
+  null;
+
+
+let gananciaOsciladorPieza =
+  null;
+
+
+let paneoPieza =
+  null;
+
+
+let ultimaPosicionSonidoPieza =
+  null;
+
+
+let indiceSonidoPiezaActivo =
+  0;
+
+
+function limitar(
+  valor,
+  minimo,
+  maximo
+) {
+
+  return Math.max(
+    minimo,
+    Math.min(
+      maximo,
+      valor
+    )
+  );
+
+}
+
+
+function prepararSonidoPieza() {
+
+  if (
+    contextoAudioPieza
+  ) {
+
+    if (
+      contextoAudioPieza.state ===
+      "suspended"
+    ) {
+
+      contextoAudioPieza.resume();
+
+    }
+
+    return;
+
+  }
+
+
+  const AudioContexto =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+
+  if (
+    !AudioContexto
+  ) {
+    return;
+  }
+
+
+  contextoAudioPieza =
+    new AudioContexto();
+
+
+  osciladorPieza =
+    contextoAudioPieza.createOscillator();
+
+
+  osciladorPieza.type =
+    "sine";
+
+
+  osciladorPieza.frequency.value =
+    90;
+
+
+  gananciaOsciladorPieza =
+    contextoAudioPieza.createGain();
+
+
+  gananciaOsciladorPieza.gain.value =
+    0;
+
+
+  if (
+    typeof contextoAudioPieza.createStereoPanner ===
+    "function"
+  ) {
+
+    paneoPieza =
+      contextoAudioPieza.createStereoPanner();
+
+  } else {
+
+    paneoPieza =
+      contextoAudioPieza.createGain();
+
+  }
+
+
+  const gananciaMaestra =
+    contextoAudioPieza.createGain();
+
+
+  /* Volumen reforzado para los parlantes de la notebook.
+     El compresor evita picos demasiado agresivos. */
+
+  gananciaMaestra.gain.value =
+    3.0;
+
+
+  const compresorPieza =
+    contextoAudioPieza.createDynamicsCompressor();
+
+
+  compresorPieza.threshold.value =
+    -18;
+
+
+  compresorPieza.knee.value =
+    18;
+
+
+  compresorPieza.ratio.value =
+    8;
+
+
+  compresorPieza.attack.value =
+    .003;
+
+
+  compresorPieza.release.value =
+    .20;
+
+
+  osciladorPieza
+    .connect(
+      gananciaOsciladorPieza
+    )
+    .connect(
+      paneoPieza
+    );
+
+
+  paneoPieza
+    .connect(
+      gananciaMaestra
+    );
+
+
+  gananciaMaestra
+    .connect(
+      compresorPieza
+    )
+    .connect(
+      contextoAudioPieza.destination
+    );
+
+
+  osciladorPieza.start();
+
+}
+
+
+function comenzarSonidoPieza(
+  indice,
+  evento
+) {
+
+  if (
+    !sonidoPiezaHabilitado
+  ) {
+    return;
+  }
+
+
+  prepararSonidoPieza();
+
+
+  if (
+    !contextoAudioPieza
+  ) {
+    return;
+  }
+
+
+  indiceSonidoPiezaActivo =
+    indice;
+
+
+  ultimaPosicionSonidoPieza = {
+
+    x: evento.clientX,
+    y: evento.clientY,
+    tiempo: performance.now()
+
+  };
+
+
+  const ahoraAudio =
+    contextoAudioPieza.currentTime;
+
+
+  gananciaOsciladorPieza.gain
+    .cancelScheduledValues(
+      ahoraAudio
+    );
+
+
+  gananciaOsciladorPieza.gain
+    .setTargetAtTime(
+      .009,
+      ahoraAudio,
+      .025
+    );
+
+}
+
+
+function actualizarSonidoPieza(
+  evento
+) {
+
+  if (
+    !sonidoPiezaHabilitado ||
+    !contextoAudioPieza ||
+    !ultimaPosicionSonidoPieza
+  ) {
+    return;
+  }
+
+
+  const ahora =
+    performance.now();
+
+
+  const diferenciaTiempo =
+    Math.max(
+      8,
+      ahora -
+      ultimaPosicionSonidoPieza.tiempo
+    );
+
+
+  const diferenciaX =
+    evento.clientX -
+    ultimaPosicionSonidoPieza.x;
+
+
+  const diferenciaY =
+    evento.clientY -
+    ultimaPosicionSonidoPieza.y;
+
+
+  const distancia =
+    Math.hypot(
+      diferenciaX,
+      diferenciaY
+    );
+
+
+  const velocidad =
+    distancia /
+    diferenciaTiempo *
+    1000;
+
+
+  const intensidad =
+    limitar(
+      velocidad / 1150,
+      0,
+      1
+    );
+
+
+  const rectEscenario =
+    escenarioPieza
+      .getBoundingClientRect();
+
+
+  const posicionHorizontal =
+    limitar(
+      (
+        evento.clientX -
+        rectEscenario.left
+      ) /
+      Math.max(
+        1,
+        rectEscenario.width
+      ),
+      0,
+      1
+    );
+
+
+  const ahoraAudio =
+    contextoAudioPieza.currentTime;
+
+
+  const frecuenciaBase =
+    68 +
+    indiceSonidoPiezaActivo * 4.5;
+
+
+  osciladorPieza.frequency
+    .setTargetAtTime(
+      frecuenciaBase +
+      posicionHorizontal * 115 +
+      intensidad * 28,
+      ahoraAudio,
+      .045
+    );
+
+
+  gananciaOsciladorPieza.gain
+    .setTargetAtTime(
+      .006 +
+      intensidad * .06,
+      ahoraAudio,
+      .035
+    );
+
+
+  if (
+    paneoPieza &&
+    paneoPieza.pan
+  ) {
+
+    paneoPieza.pan
+      .setTargetAtTime(
+        (
+          posicionHorizontal * 2 - 1
+        ) * .72,
+        ahoraAudio,
+        .04
+      );
+
+  }
+
+
+  ultimaPosicionSonidoPieza = {
+
+    x: evento.clientX,
+    y: evento.clientY,
+    tiempo: ahora
+
+  };
+
+}
+
+
+function detenerSonidoPieza() {
+
+  ultimaPosicionSonidoPieza =
+    null;
+
+
+  if (
+    !contextoAudioPieza
+  ) {
+    return;
+  }
+
+
+  const ahoraAudio =
+    contextoAudioPieza.currentTime;
+
+
+  gananciaOsciladorPieza.gain
+    .cancelScheduledValues(
+      ahoraAudio
+    );
+
+
+  gananciaOsciladorPieza.gain
+    .setTargetAtTime(
+      0,
+      ahoraAudio,
+      .055
+    );
+
+}
+
+
+botonSonidoPieza.addEventListener(
+  "click",
+  () => {
+
+    sonidoPiezaHabilitado =
+      !sonidoPiezaHabilitado;
+
+
+    botonSonidoPieza.textContent =
+      sonidoPiezaHabilitado
+        ? "Sonido: activado"
+        : "Sonido: desactivado";
+
+
+    botonSonidoPieza.classList.toggle(
+      "desactivado",
+      !sonidoPiezaHabilitado
+    );
+
+
+    if (
+      sonidoPiezaHabilitado
+    ) {
+
+      prepararSonidoPieza();
+
+    } else {
+
+      detenerSonidoPieza();
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   HUELLAS - MI PIEZA
+
+   Mientras un objeto se mueve, quedan copias muy tenues
+   de algunas de sus posiciones anteriores. Se desvanecen
+   solas para que la acumulación no tape la escena.
+===================================================== */
+
+const huellasPieza =
+  [];
+
+
+function crearHuellaPieza(
+  objeto
+) {
+
+  const escenarioRect =
+    escenarioPieza
+      .getBoundingClientRect();
+
+
+  const rect =
+    objeto
+      .getBoundingClientRect();
+
+
+  if (
+    rect.width <= 0 ||
+    rect.height <= 0
+  ) {
+    return;
+  }
+
+
+  const huella =
+    document.createElement(
+      "img"
+    );
+
+
+  huella.className =
+    "huella-pieza";
+
+
+  huella.src =
+    objeto.src;
+
+
+  huella.alt =
+    "";
+
+
+  huella.draggable =
+    false;
+
+
+  huella.style.left =
+    `${
+      rect.left -
+      escenarioRect.left
+    }px`;
+
+
+  huella.style.top =
+    `${
+      rect.top -
+      escenarioRect.top
+    }px`;
+
+
+  huella.style.width =
+    `${rect.width}px`;
+
+
+  huella.style.height =
+    `${rect.height}px`;
+
+
+  huella.style.zIndex =
+    0;
+
+
+  escenarioPieza.appendChild(
+    huella
+  );
+
+
+  huellasPieza.push(
+    huella
+  );
+
+
+  while (
+    huellasPieza.length > 34
+  ) {
+
+    const vieja =
+      huellasPieza.shift();
+
+
+    vieja?.remove();
+
+  }
+
+
+  huella.addEventListener(
+    "animationend",
+    () => {
+
+      const indice =
+        huellasPieza.indexOf(
+          huella
+        );
+
+
+      if (
+        indice !== -1
+      ) {
+
+        huellasPieza.splice(
+          indice,
+          1
+        );
+
+      }
+
+
+      huella.remove();
+
+    },
+    { once: true }
+  );
+
+}
+
+
+function limpiarHuellasPieza() {
+
+  huellasPieza.forEach(
+    huella =>
+      huella.remove()
+  );
+
+
+  huellasPieza.length =
+    0;
+
+}
+
+
+
+objetosPieza.forEach(
+  (
+    objeto,
+    indice
+  ) => {
+
+
+    objeto.style.width =
+      tamanosPieza[indice];
+
+
+    objeto.dataset.inicioLeft =
+      objeto.style.left;
+
+
+    objeto.dataset.inicioTop =
+      objeto.style.top;
+
+
+    objeto.dataset.inicioWidth =
+      objeto.style.width;
+
+
+    objeto.style.zIndex =
+      indice + 1;
+
+
+
+    objeto.addEventListener(
+      "pointerdown",
+      evento => {
+
+        if (
+          evento.button !== 0
+        ) {
+          return;
+        }
+
+
+        evento.preventDefault();
+
+
+        const rect =
+          objeto.getBoundingClientRect();
+
+
+        objetoPiezaActivo =
+          objeto;
+
+
+        diferenciaPiezaX =
+          evento.clientX -
+          rect.left;
+
+
+        diferenciaPiezaY =
+          evento.clientY -
+          rect.top;
+
+
+        zPieza++;
+
+
+        objeto.style.zIndex =
+          zPieza;
+
+
+        objeto.classList.add(
+          "arrastrando"
+        );
+
+
+        objeto.setPointerCapture(
+          evento.pointerId
+        );
+
+
+        objeto.dataset.ultimaHuellaTiempo =
+          String(
+            performance.now()
+          );
+
+
+        crearHuellaPieza(
+          objeto
+        );
+
+
+        comenzarSonidoPieza(
+          indice,
+          evento
+        );
+
+      }
+    );
+
+
+
+    objeto.addEventListener(
+      "pointermove",
+      evento => {
+
+        if (
+          objetoPiezaActivo !==
+          objeto
+        ) {
+          return;
+        }
+
+
+        const ahora =
+          performance.now();
+
+
+        const ultimaHuella =
+          Number(
+            objeto.dataset.ultimaHuellaTiempo ||
+            0
+          );
+
+
+        if (
+          ahora -
+          ultimaHuella >
+          220
+        ) {
+
+          crearHuellaPieza(
+            objeto
+          );
+
+
+          objeto.dataset.ultimaHuellaTiempo =
+            String(
+              ahora
+            );
+
+        }
+
+
+        const escenarioRect =
+          escenarioPieza
+            .getBoundingClientRect();
+
+
+        const objetoRect =
+          objeto
+            .getBoundingClientRect();
+
+
+        let x =
+          evento.clientX -
+          escenarioRect.left -
+          diferenciaPiezaX;
+
+
+        let y =
+          evento.clientY -
+          escenarioRect.top -
+          diferenciaPiezaY;
+
+
+        const margen =
+          35;
+
+
+        x =
+          Math.max(
+
+            -objetoRect.width +
+            margen,
+
+            Math.min(
+
+              escenarioRect.width -
+              margen,
+
+              x
+
+            )
+
+          );
+
+
+        y =
+          Math.max(
+
+            -objetoRect.height +
+            margen,
+
+            Math.min(
+
+              escenarioRect.height -
+              margen,
+
+              y
+
+            )
+
+          );
+
+
+        actualizarSonidoPieza(
+          evento
+        );
+
+
+        objeto.style.left =
+          `${x}px`;
+
+
+        objeto.style.top =
+          `${y}px`;
+
+      }
+    );
+
+
+
+    function soltar(
+      evento
+    ) {
+
+      if (
+        objetoPiezaActivo !== objeto
+      ) {
+        return;
+      }
+
+
+      objetoPiezaActivo =
+        null;
+
+
+      objeto.classList.remove(
+        "arrastrando"
+      );
+
+
+      detenerSonidoPieza();
+
+
+      if (
+        objeto.hasPointerCapture(
+          evento.pointerId
+        )
+      ) {
+
+        objeto.releasePointerCapture(
+          evento.pointerId
+        );
+
+      }
+
+    }
+
+
+    objeto.addEventListener(
+      "pointerup",
+      soltar
+    );
+
+
+    objeto.addEventListener(
+      "pointercancel",
+      soltar
+    );
+
+  }
+);
+
+
+
+restablecerPieza.addEventListener(
+  "click",
+  () => {
+
+    detenerSonidoPieza();
+
+
+    limpiarHuellasPieza();
+
+
+    objetosPieza.forEach(
+      (
+        objeto,
+        indice
+      ) => {
+
+        objeto.style.left =
+          objeto.dataset.inicioLeft;
+
+
+        objeto.style.top =
+          objeto.dataset.inicioTop;
+
+
+        objeto.style.width =
+          objeto.dataset.inicioWidth;
+
+
+        objeto.style.zIndex =
+          indice + 1;
+
+      }
+    );
+
+  }
+);
+
+
+
+/* =====================================================
+   FACULTAD
+===================================================== */
+
+const escenarioFacultad =
+  document.getElementById(
+    "escenarioFacultad"
+  );
+
+
+const mundoFacultad =
+  document.getElementById(
+    "mundoFacultad"
+  );
+
+
+const restablecerFacultad =
+  document.getElementById(
+    "restablecerFacultad"
+  );
+
+
+const botonSonidoFacultad =
+  document.getElementById(
+    "sonidoFacultad"
+  );
+
+
+const LONGITUD_FACULTAD =
+  6500;
+
+
+
+const datosFacultad = [
+
+  {
+
+    archivo:
+      "assets/facultad/tacho ojo de pez.png",
+
+    nombre:
+      "Tacho ojo de pez",
+
+    x: -420,
+
+    y: 90,
+
+    z: -300,
+
+    rotacion: 18
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/arbol arcoiris.png",
+
+    nombre:
+      "Árbol arcoíris",
+
+    x: 260,
+
+    y: -150,
+
+    z: -900,
+
+    rotacion: -15
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/arbol caido.png",
+
+    nombre:
+      "Árbol caído",
+
+    x: -360,
+
+    y: 110,
+
+    z: -1500,
+
+    rotacion: 22
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/bancos patio.png",
+
+    nombre:
+      "Bancos del patio",
+
+    x: 420,
+
+    y: 60,
+
+    z: -2100,
+
+    rotacion: -20
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/cielito.png",
+
+    nombre:
+      "Cielito",
+
+    x: -200,
+
+    y: -230,
+
+    z: -2700,
+
+    rotacion: 10
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/pasillo banco verde.png",
+
+    nombre:
+      "Pasillo del banco verde",
+
+    x: 370,
+
+    y: -70,
+
+    z: -3300,
+
+    rotacion: -18
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/puerta abierta.png",
+
+    nombre:
+      "Puerta abierta",
+
+    x: -440,
+
+    y: -120,
+
+    z: -3900,
+
+    rotacion: 20
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/Rama caida.png",
+
+    nombre:
+      "Rama caída",
+
+    x: 230,
+
+    y: 130,
+
+    z: -4500,
+
+    rotacion: -12
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/salon vacio 2.png",
+
+    nombre:
+      "Salón vacío 2",
+
+    x: -330,
+
+    y: -180,
+
+    z: -5100,
+
+    rotacion: 17
+
+  },
+
+
+  {
+
+    archivo:
+      "assets/facultad/salon vacio.png",
+
+    nombre:
+      "Salón vacío",
+
+    x: 280,
+
+    y: 70,
+
+    z: -5700,
+
+    rotacion: -16
+
+  }
+
+];
+
+
+
+function transformarFacultad(
+  elemento,
+  dato,
+  desplazamientoZ
+) {
+
+  elemento.style.transform =
+    `
+      translate3d(
+        ${dato.x}px,
+        ${dato.y}px,
+        ${dato.z + desplazamientoZ}px
+      )
+
+      rotateY(
+        ${dato.rotacion}deg
+      )
+
+      translate(
+        -50%,
+        -50%
+      )
+    `;
+
+}
+
+
+
+function crearCicloFacultad(
+  desplazamientoZ
+) {
+
+  datosFacultad.forEach(
+    dato => {
+
+      const imagen =
+        document.createElement(
+          "img"
+        );
+
+
+      imagen.className =
+        "lamina-facultad";
+
+
+      imagen.src =
+        dato.archivo;
+
+
+      imagen.alt =
+        dato.nombre;
+
+
+      imagen.draggable =
+        false;
+
+
+      transformarFacultad(
+        imagen,
+        dato,
+        desplazamientoZ
+      );
+
+
+      mundoFacultad.appendChild(
+        imagen
+      );
+
+    }
+  );
+
+}
+
+
+
+crearCicloFacultad(
+  LONGITUD_FACULTAD
+);
+
+
+crearCicloFacultad(
+  0
+);
+
+
+crearCicloFacultad(
+  -LONGITUD_FACULTAD
+);
+
+
+
+/* =====================================================
+   CONEXIONES ALEATORIAS FACULTAD
+===================================================== */
+
+let conexionesFacultad =
+  [];
+
+
+
+function generarMapaAleatorioFacultad() {
+
+  const conexiones =
+    new Set();
+
+
+  const indices =
+    datosFacultad.map(
+      (
+        _,
+        indice
+      ) => indice
+    );
+
+
+  for (
+    let i =
+      indices.length - 1;
+
+    i > 0;
+
+    i--
+  ) {
+
+    const j =
+      Math.floor(
+        Math.random() *
+        (
+          i + 1
+        )
+      );
+
+
+    [
+      indices[i],
+      indices[j]
+    ] =
+    [
+      indices[j],
+      indices[i]
+    ];
+
+  }
+
+
+
+  function agregar(
+    a,
+    b
+  ) {
+
+    if (
+      a === b
+    ) {
+      return;
+    }
+
+
+    const menor =
+      Math.min(
+        a,
+        b
+      );
+
+
+    const mayor =
+      Math.max(
+        a,
+        b
+      );
+
+
+    conexiones.add(
+      `${menor}-${mayor}`
+    );
+
+  }
+
+
+
+  for (
+    let i = 0;
+
+    i <
+    indices.length - 1;
+
+    i++
+  ) {
+
+    agregar(
+      indices[i],
+      indices[i + 1]
+    );
+
+  }
+
+
+
+  let intentos =
+    0;
+
+
+  while (
+    conexiones.size < 14 &&
+    intentos < 100
+  ) {
+
+    intentos++;
+
+
+    const a =
+      Math.floor(
+        Math.random() *
+        datosFacultad.length
+      );
+
+
+    const b =
+      Math.floor(
+        Math.random() *
+        datosFacultad.length
+      );
+
+
+    agregar(
+      a,
+      b
+    );
+
+  }
+
+
+
+  conexionesFacultad =
+    Array.from(
+      conexiones
+    ).map(
+      conexion =>
+        conexion
+          .split("-")
+          .map(Number)
+    );
+
+}
+
+
+
+function borrarConexionesFacultad() {
+
+  mundoFacultad
+    .querySelectorAll(
+      ".conexion-facultad"
+    )
+    .forEach(
+      linea =>
+        linea.remove()
+    );
+
+}
+
+
+
+function crearLineaFacultad(
+  xA,
+  yA,
+  zA,
+  xB,
+  yB,
+  zB
+) {
+
+  const dx =
+    xB - xA;
+
+  const dy =
+    yB - yA;
+
+  const dz =
+    zB - zA;
+
+
+  const longitud =
+    Math.hypot(
+      dx,
+      dy,
+      dz
+    );
+
+
+  if (
+    longitud < 1
+  ) {
+    return;
+  }
+
+
+  const anguloZ =
+    Math.atan2(
+      dy,
+      dx
+    ) *
+    180 /
+    Math.PI;
+
+
+  const distanciaHorizontal =
+    Math.hypot(
+      dx,
+      dy
+    );
+
+
+  const anguloY =
+    -Math.atan2(
+      dz,
+      distanciaHorizontal
+    ) *
+    180 /
+    Math.PI;
+
+
+  const linea =
+    document.createElement(
+      "div"
+    );
+
+
+  linea.className =
+    "linea-conexion-facultad conexion-facultad";
+
+
+  linea.style.width =
+    `${longitud}px`;
+
+
+  linea.style.transform =
+    `
+      translate3d(
+        ${xA}px,
+        ${yA}px,
+        ${zA}px
+      )
+      rotateZ(
+        ${anguloZ}deg
+      )
+      rotateY(
+        ${anguloY}deg
+      )
+    `;
+
+
+  mundoFacultad.appendChild(
+    linea
+  );
+
+}
+
+
+
+function conectarDosPuntosFacultad(
+  datoA,
+  datoB,
+  desplazamientoZ
+) {
+
+  crearLineaFacultad(
+
+    datoA.x,
+
+    datoA.y,
+
+    datoA.z +
+    desplazamientoZ,
+
+    datoB.x,
+
+    datoB.y,
+
+    datoB.z +
+    desplazamientoZ
+
+  );
+
+}
+
+
+
+function conectarFinConInicio(
+  desplazamientoZ
+) {
+
+  const ultimo =
+    datosFacultad[
+      datosFacultad.length - 1
+    ];
+
+
+  const primero =
+    datosFacultad[0];
+
+
+  crearLineaFacultad(
+
+    ultimo.x,
+
+    ultimo.y,
+
+    ultimo.z +
+    desplazamientoZ,
+
+    primero.x,
+
+    primero.y,
+
+    primero.z +
+    desplazamientoZ -
+    LONGITUD_FACULTAD
+
+  );
+
+}
+
+
+
+function dibujarConexionesFacultad() {
+
+  borrarConexionesFacultad();
+
+
+  const ciclos = [
+
+    LONGITUD_FACULTAD,
+
+    0,
+
+    -LONGITUD_FACULTAD
+
+  ];
+
+
+  ciclos.forEach(
+    desplazamiento => {
+
+      conexionesFacultad.forEach(
+        conexion => {
+
+          conectarDosPuntosFacultad(
+
+            datosFacultad[
+              conexion[0]
+            ],
+
+            datosFacultad[
+              conexion[1]
+            ],
+
+            desplazamiento
+
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+  conectarFinConInicio(
+    LONGITUD_FACULTAD
+  );
+
+
+  conectarFinConInicio(
+    0
+  );
+
+
+  conectarFinConInicio(
+    -LONGITUD_FACULTAD
+  );
+
+}
+
+
+
+function regenerarFacultad() {
+
+  generarMapaAleatorioFacultad();
+
+  dibujarConexionesFacultad();
+
+}
+
+
+
+regenerarFacultad();
+
+
+
+/* =====================================================
+   CÁMARA FACULTAD
+===================================================== */
+
+const camaraFacultad = {
+
+  x: 0,
+
+  y: 0,
+
+  z: 350,
+
+  yaw: 0,
+
+  pitch: 0
+
+};
+
+
+/* =====================================================
+   HUELLA DEL RECORRIDO - FACULTAD
+
+   La cámara deja pequeños puntos dentro del espacio 3D.
+   El recorrido se acumula mientras la persona navega.
+===================================================== */
+
+const huellasFacultad =
+  [];
+
+
+let ultimaHuellaFacultad = {
+
+  x:
+    camaraFacultad.x,
+
+  y:
+    camaraFacultad.y,
+
+  z:
+    camaraFacultad.z
+
+};
+
+
+function agregarHuellaFacultad(
+  forzar = false
+) {
+
+  const distancia =
+    Math.hypot(
+      camaraFacultad.x -
+      ultimaHuellaFacultad.x,
+
+      camaraFacultad.y -
+      ultimaHuellaFacultad.y,
+
+      camaraFacultad.z -
+      ultimaHuellaFacultad.z
+    );
+
+
+  if (
+    !forzar &&
+    distancia < 115
+  ) {
+    return;
+  }
+
+
+  const punto =
+    document.createElement(
+      "div"
+    );
+
+
+  punto.className =
+    "huella-facultad";
+
+
+  punto.style.transform =
+    `
+      translate3d(
+        ${camaraFacultad.x}px,
+        ${camaraFacultad.y}px,
+        ${camaraFacultad.z}px
+      )
+    `;
+
+
+  mundoFacultad.appendChild(
+    punto
+  );
+
+
+  huellasFacultad.push(
+    punto
+  );
+
+
+  while (
+    huellasFacultad.length > 150
+  ) {
+
+    huellasFacultad
+      .shift()
+      ?.remove();
+
+  }
+
+
+  ultimaHuellaFacultad = {
+
+    x:
+      camaraFacultad.x,
+
+    y:
+      camaraFacultad.y,
+
+    z:
+      camaraFacultad.z
+
+  };
+
+}
+
+
+function limpiarHuellasFacultad() {
+
+  huellasFacultad.forEach(
+    huella =>
+      huella.remove()
+  );
+
+
+  huellasFacultad.length =
+    0;
+
+
+  ultimaHuellaFacultad = {
+
+    x:
+      camaraFacultad.x,
+
+    y:
+      camaraFacultad.y,
+
+    z:
+      camaraFacultad.z
+
+  };
+
+}
+
+
+
+function actualizarCamaraFacultad() {
+
+  mundoFacultad.style.transform =
+    `
+      rotateX(
+        ${-camaraFacultad.pitch}rad
+      )
+
+      rotateY(
+        ${-camaraFacultad.yaw}rad
+      )
+
+      translate3d(
+        ${-camaraFacultad.x}px,
+        ${-camaraFacultad.y}px,
+        ${-camaraFacultad.z}px
+      )
+    `;
+
+}
+
+
+
+actualizarCamaraFacultad();
+
+
+
+function revisarBucleFacultad() {
+
+  if (
+    camaraFacultad.z <
+    -6450
+  ) {
+
+    camaraFacultad.z +=
+      LONGITUD_FACULTAD;
+
+  }
+
+
+  if (
+    camaraFacultad.z >
+    650
+  ) {
+
+    camaraFacultad.z -=
+      LONGITUD_FACULTAD;
+
+  }
+
+}
+
+
+
+/* =====================================================
+   SONIDO REACTIVO - FACULTAD
+
+   Facultad usa un zumbido grave generado con osciladores.
+   No hay ruido blanco, estática ni textura de lluvia.
+
+   - WASD/Q/E hacen aparecer el zumbido y el tono grave.
+   - La velocidad del movimiento modifica su intensidad.
+   - Mirar con el mouse altera suavemente el zumbido.
+   - La posición en el recorrido cambia el tono y paneo.
+===================================================== */
+
+let sonidoFacultadHabilitado =
+  true;
+
+
+let contextoAudioFacultad =
+  null;
+
+
+let zumbidoFacultad =
+  null;
+
+
+let gananciaZumbidoFacultad =
+  null;
+
+
+let filtroZumbidoFacultad =
+  null;
+
+
+let osciladorFacultad =
+  null;
+
+
+let gananciaOsciladorFacultad =
+  null;
+
+
+let paneoFacultad =
+  null;
+
+
+let gananciaMaestraFacultad =
+  null;
+
+
+let delayFacultad =
+  null;
+
+
+let feedbackFacultad =
+  null;
+
+
+let gananciaEcoFacultad =
+  null;
+
+
+let ultimoMovimientoMiradaFacultad =
+  0;
+
+
+function prepararSonidoFacultad() {
+
+  if (
+    !sonidoFacultadHabilitado
+  ) {
+    return;
+  }
+
+
+  if (
+    contextoAudioFacultad
+  ) {
+
+    if (
+      contextoAudioFacultad.state ===
+      "suspended"
+    ) {
+
+      contextoAudioFacultad.resume();
+
+    }
+
+    return;
+
+  }
+
+
+  const AudioContexto =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+
+  if (
+    !AudioContexto
+  ) {
+    return;
+  }
+
+
+  contextoAudioFacultad =
+    new AudioContexto();
+
+
+  /* Zumbido grave: una onda triangular filtrada.
+     Produce cuerpo y vibración, sin el carácter de estática. */
+
+  zumbidoFacultad =
+    contextoAudioFacultad.createOscillator();
+
+
+  zumbidoFacultad.type =
+    "triangle";
+
+
+  zumbidoFacultad.frequency.value =
+    43;
+
+
+  gananciaZumbidoFacultad =
+    contextoAudioFacultad.createGain();
+
+
+  gananciaZumbidoFacultad.gain.value =
+    0;
+
+
+  filtroZumbidoFacultad =
+    contextoAudioFacultad.createBiquadFilter();
+
+
+  filtroZumbidoFacultad.type =
+    "lowpass";
+
+
+  filtroZumbidoFacultad.frequency.value =
+    145;
+
+
+  filtroZumbidoFacultad.Q.value =
+    .8;
+
+
+  /* Segundo tono muy grave. Da una pequeña resonancia
+     que cambia a medida que se recorre el espacio. */
+
+  osciladorFacultad =
+    contextoAudioFacultad.createOscillator();
+
+
+  osciladorFacultad.type =
+    "sine";
+
+
+  osciladorFacultad.frequency.value =
+    62;
+
+
+  gananciaOsciladorFacultad =
+    contextoAudioFacultad.createGain();
+
+
+  gananciaOsciladorFacultad.gain.value =
+    0;
+
+
+  if (
+    typeof contextoAudioFacultad.createStereoPanner ===
+    "function"
+  ) {
+
+    paneoFacultad =
+      contextoAudioFacultad.createStereoPanner();
+
+  } else {
+
+    paneoFacultad =
+      contextoAudioFacultad.createGain();
+
+  }
+
+
+  gananciaMaestraFacultad =
+    contextoAudioFacultad.createGain();
+
+
+  /* Volumen reforzado al 300%, protegido por compresión. */
+
+  gananciaMaestraFacultad.gain.value =
+    3.0;
+
+
+  const compresorFacultad =
+    contextoAudioFacultad.createDynamicsCompressor();
+
+
+  compresorFacultad.threshold.value =
+    -18;
+
+
+  compresorFacultad.knee.value =
+    18;
+
+
+  compresorFacultad.ratio.value =
+    8;
+
+
+  compresorFacultad.attack.value =
+    .003;
+
+
+  compresorFacultad.release.value =
+    .20;
+
+
+  delayFacultad =
+    contextoAudioFacultad.createDelay(
+      .8
+    );
+
+
+  delayFacultad.delayTime.value =
+    .19;
+
+
+  feedbackFacultad =
+    contextoAudioFacultad.createGain();
+
+
+  feedbackFacultad.gain.value =
+    .12;
+
+
+  gananciaEcoFacultad =
+    contextoAudioFacultad.createGain();
+
+
+  gananciaEcoFacultad.gain.value =
+    .10;
+
+
+  zumbidoFacultad
+    .connect(
+      gananciaZumbidoFacultad
+    )
+    .connect(
+      filtroZumbidoFacultad
+    )
+    .connect(
+      paneoFacultad
+    );
+
+
+  osciladorFacultad
+    .connect(
+      gananciaOsciladorFacultad
+    )
+    .connect(
+      paneoFacultad
+    );
+
+
+  paneoFacultad
+    .connect(
+      gananciaMaestraFacultad
+    );
+
+
+  gananciaMaestraFacultad
+    .connect(
+      compresorFacultad
+    );
+
+
+  gananciaMaestraFacultad
+    .connect(
+      delayFacultad
+    );
+
+
+  delayFacultad
+    .connect(
+      gananciaEcoFacultad
+    )
+    .connect(
+      compresorFacultad
+    );
+
+
+  compresorFacultad
+    .connect(
+      contextoAudioFacultad.destination
+    );
+
+
+  delayFacultad
+    .connect(
+      feedbackFacultad
+    )
+    .connect(
+      delayFacultad
+    );
+
+
+  zumbidoFacultad.start();
+
+
+  osciladorFacultad.start();
+
+}
+
+
+function actualizarSonidoFacultadMovimiento(
+  intensidad,
+  lateral,
+  vertical
+) {
+
+  if (
+    !sonidoFacultadHabilitado
+  ) {
+    return;
+  }
+
+
+  prepararSonidoFacultad();
+
+
+  if (
+    !contextoAudioFacultad
+  ) {
+    return;
+  }
+
+
+  const ahoraAudio =
+    contextoAudioFacultad.currentTime;
+
+
+  const zNormalizada =
+    (
+      (
+        -camaraFacultad.z %
+        LONGITUD_FACULTAD
+      ) +
+      LONGITUD_FACULTAD
+    ) %
+    LONGITUD_FACULTAD /
+    LONGITUD_FACULTAD;
+
+
+  /* El zumbido aparece con el desplazamiento. */
+
+  gananciaZumbidoFacultad.gain
+    .setTargetAtTime(
+      .0075 +
+      intensidad * .042,
+      ahoraAudio,
+      .07
+    );
+
+
+  zumbidoFacultad.frequency
+    .setTargetAtTime(
+      38 +
+      zNormalizada * 13 +
+      Math.abs(
+        vertical
+      ) * 4,
+      ahoraAudio,
+      .14
+    );
+
+
+  filtroZumbidoFacultad.frequency
+    .setTargetAtTime(
+      115 +
+      intensidad * 105 +
+      Math.abs(
+        vertical
+      ) * 35,
+      ahoraAudio,
+      .10
+    );
+
+
+  osciladorFacultad.frequency
+    .setTargetAtTime(
+      52 +
+      zNormalizada * 44 +
+      Math.abs(
+        vertical
+      ) * 10,
+      ahoraAudio,
+      .12
+    );
+
+
+  gananciaOsciladorFacultad.gain
+    .setTargetAtTime(
+      .003 +
+      intensidad * .0195,
+      ahoraAudio,
+      .08
+    );
+
+
+  if (
+    paneoFacultad &&
+    paneoFacultad.pan
+  ) {
+
+    paneoFacultad.pan
+      .setTargetAtTime(
+        limitar(
+          lateral * .55 +
+          camaraFacultad.x / 1500,
+          -.78,
+          .78
+        ),
+        ahoraAudio,
+        .08
+      );
+
+  }
+
+}
+
+
+function actualizarSonidoFacultadMirada(
+  dx,
+  dy
+) {
+
+  if (
+    !sonidoFacultadHabilitado
+  ) {
+    return;
+  }
+
+
+  prepararSonidoFacultad();
+
+
+  if (
+    !contextoAudioFacultad
+  ) {
+    return;
+  }
+
+
+  ultimoMovimientoMiradaFacultad =
+    performance.now();
+
+
+  const intensidad =
+    limitar(
+      Math.hypot(
+        dx,
+        dy
+      ) / 36,
+      0,
+      1
+    );
+
+
+  const ahoraAudio =
+    contextoAudioFacultad.currentTime;
+
+
+  /* Girar la mirada no introduce ruido: solamente hace
+     respirar el zumbido grave durante unos instantes. */
+
+  gananciaZumbidoFacultad.gain
+    .setTargetAtTime(
+      .0045 +
+      intensidad * .024,
+      ahoraAudio,
+      .035
+    );
+
+
+  filtroZumbidoFacultad.frequency
+    .setTargetAtTime(
+      125 +
+      intensidad * 90,
+      ahoraAudio,
+      .055
+    );
+
+
+  gananciaOsciladorFacultad.gain
+    .setTargetAtTime(
+      .0008 +
+      intensidad * .0035,
+      ahoraAudio,
+      .045
+    );
+
+
+  if (
+    paneoFacultad &&
+    paneoFacultad.pan
+  ) {
+
+    paneoFacultad.pan
+      .setTargetAtTime(
+        limitar(
+          dx / 70,
+          -.7,
+          .7
+        ),
+        ahoraAudio,
+        .035
+      );
+
+  }
+
+}
+
+
+function atenuarSonidoFacultad() {
+
+  if (
+    !contextoAudioFacultad
+  ) {
+    return;
+  }
+
+
+  const ahoraAudio =
+    contextoAudioFacultad.currentTime;
+
+
+  gananciaZumbidoFacultad.gain
+    .setTargetAtTime(
+      0,
+      ahoraAudio,
+      .12
+    );
+
+
+  gananciaOsciladorFacultad.gain
+    .setTargetAtTime(
+      0,
+      ahoraAudio,
+      .13
+    );
+
+}
+
+
+function detenerSonidoFacultad() {
+
+  ultimoMovimientoMiradaFacultad =
+    0;
+
+
+  atenuarSonidoFacultad();
+
+}
+
+
+botonSonidoFacultad.addEventListener(
+  "click",
+  () => {
+
+    sonidoFacultadHabilitado =
+      !sonidoFacultadHabilitado;
+
+
+    botonSonidoFacultad.textContent =
+      sonidoFacultadHabilitado
+        ? "Sonido: activado"
+        : "Sonido: desactivado";
+
+
+    botonSonidoFacultad.classList.toggle(
+      "desactivado",
+      !sonidoFacultadHabilitado
+    );
+
+
+    if (
+      sonidoFacultadHabilitado
+    ) {
+
+      prepararSonidoFacultad();
+
+    } else {
+
+      detenerSonidoFacultad();
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   MOUSE FACULTAD
+===================================================== */
+
+let mirandoFacultad =
+  false;
+
+
+let ultimoMouseX =
+  0;
+
+
+let ultimoMouseY =
+  0;
+
+
+
+escenarioFacultad.addEventListener(
+  "pointerdown",
+  evento => {
+
+    if (
+      evento.button !== 0
+    ) {
+      return;
+    }
+
+
+    mirandoFacultad =
+      true;
+
+
+    ultimoMouseX =
+      evento.clientX;
+
+
+    ultimoMouseY =
+      evento.clientY;
+
+
+    escenarioFacultad.classList.add(
+      "mirando"
+    );
+
+
+    escenarioFacultad.setPointerCapture(
+      evento.pointerId
+    );
+
+
+    escenarioFacultad.focus();
+
+
+    prepararSonidoFacultad();
+
+  }
+);
+
+
+
+escenarioFacultad.addEventListener(
+  "pointermove",
+  evento => {
+
+    if (
+      !mirandoFacultad
+    ) {
+      return;
+    }
+
+
+    const dx =
+      evento.clientX -
+      ultimoMouseX;
+
+
+    const dy =
+      evento.clientY -
+      ultimoMouseY;
+
+
+    ultimoMouseX =
+      evento.clientX;
+
+
+    ultimoMouseY =
+      evento.clientY;
+
+
+    camaraFacultad.yaw +=
+      dx * .0035;
+
+
+    camaraFacultad.pitch +=
+      dy * .0028;
+
+
+    camaraFacultad.pitch =
+      Math.max(
+
+        -1.05,
+
+        Math.min(
+          1.05,
+          camaraFacultad.pitch
+        )
+
+      );
+
+
+    actualizarSonidoFacultadMirada(
+      dx,
+      dy
+    );
+
+
+    actualizarCamaraFacultad();
+
+  }
+);
+
+
+
+function terminarMiradaFacultad(
+  evento
+) {
+
+  mirandoFacultad =
+    false;
+
+
+  escenarioFacultad.classList.remove(
+    "mirando"
+  );
+
+
+  if (
+    escenarioFacultad.hasPointerCapture(
+      evento.pointerId
+    )
+  ) {
+
+    escenarioFacultad.releasePointerCapture(
+      evento.pointerId
+    );
+
+  }
+
+}
+
+
+
+escenarioFacultad.addEventListener(
+  "pointerup",
+  terminarMiradaFacultad
+);
+
+
+escenarioFacultad.addEventListener(
+  "pointercancel",
+  terminarMiradaFacultad
+);
+
+
+
+/* =====================================================
+   TECLADO FACULTAD
+===================================================== */
+
+const teclasFacultad =
+  new Set();
+
+
+
+window.addEventListener(
+  "keydown",
+  evento => {
+
+    if (
+      espacioActivo !==
+      "facultad"
+    ) {
+      return;
+    }
+
+
+    const tecla =
+      evento.key.toLowerCase();
+
+
+    const validas = [
+
+      "w",
+      "a",
+      "s",
+      "d",
+
+      "q",
+      "e",
+
+      "arrowup",
+      "arrowdown",
+      "arrowleft",
+      "arrowright"
+
+    ];
+
+
+    if (
+      validas.includes(
+        tecla
+      )
+    ) {
+
+      evento.preventDefault();
+
+
+      teclasFacultad.add(
+        tecla
+      );
+
+
+      prepararSonidoFacultad();
+
+    }
+
+  }
+);
+
+
+
+window.addEventListener(
+  "keyup",
+  evento => {
+
+    teclasFacultad.delete(
+      evento.key.toLowerCase()
+    );
+
+  }
+);
+
+
+
+let anteriorFacultad =
+  performance.now();
+
+
+
+function animarFacultad(
+  tiempo
+) {
+
+  const delta =
+    Math.min(
+
+      40,
+
+      tiempo -
+      anteriorFacultad
+
+    ) /
+    1000;
+
+
+  anteriorFacultad =
+    tiempo;
+
+
+  if (
+    espacioActivo ===
+    "facultad"
+  ) {
+
+    const velocidad =
+      430 *
+      delta;
+
+
+    let avance =
+      0;
+
+
+    let lateral =
+      0;
+
+
+    let vertical =
+      0;
+
+
+
+    if (
+      teclasFacultad.has("w") ||
+      teclasFacultad.has("arrowup")
+    ) {
+
+      avance -=
+        velocidad;
+
+    }
+
+
+    if (
+      teclasFacultad.has("s") ||
+      teclasFacultad.has("arrowdown")
+    ) {
+
+      avance +=
+        velocidad;
+
+    }
+
+
+    if (
+      teclasFacultad.has("a") ||
+      teclasFacultad.has("arrowleft")
+    ) {
+
+      lateral -=
+        velocidad;
+
+    }
+
+
+    if (
+      teclasFacultad.has("d") ||
+      teclasFacultad.has("arrowright")
+    ) {
+
+      lateral +=
+        velocidad;
+
+    }
+
+
+    if (
+      teclasFacultad.has("q")
+    ) {
+
+      vertical -=
+        velocidad;
+
+    }
+
+
+    if (
+      teclasFacultad.has("e")
+    ) {
+
+      vertical +=
+        velocidad;
+
+    }
+
+
+
+    if (
+      avance !== 0 ||
+      lateral !== 0 ||
+      vertical !== 0
+    ) {
+
+      const intensidadMovimiento =
+        limitar(
+          Math.hypot(
+            avance,
+            lateral,
+            vertical
+          ) /
+          Math.max(
+            1,
+            velocidad * 1.4
+          ),
+          0,
+          1
+        );
+
+
+      actualizarSonidoFacultadMovimiento(
+        intensidadMovimiento,
+        limitar(
+          lateral /
+          Math.max(
+            1,
+            velocidad
+          ),
+          -1,
+          1
+        ),
+        limitar(
+          vertical /
+          Math.max(
+            1,
+            velocidad
+          ),
+          -1,
+          1
+        )
+      );
+
+
+      camaraFacultad.x +=
+        Math.sin(
+          camaraFacultad.yaw
+        ) *
+        avance;
+
+
+      camaraFacultad.z +=
+        Math.cos(
+          camaraFacultad.yaw
+        ) *
+        avance;
+
+
+      camaraFacultad.x +=
+        Math.cos(
+          camaraFacultad.yaw
+        ) *
+        lateral;
+
+
+      camaraFacultad.z -=
+        Math.sin(
+          camaraFacultad.yaw
+        ) *
+        lateral;
+
+
+      camaraFacultad.y +=
+        vertical;
+
+
+      revisarBucleFacultad();
+
+
+      agregarHuellaFacultad();
+
+
+      actualizarCamaraFacultad();
+
+    } else if (
+      performance.now() -
+      ultimoMovimientoMiradaFacultad >
+      110
+    ) {
+
+      atenuarSonidoFacultad();
+
+    }
+
+  } else {
+
+    atenuarSonidoFacultad();
+
+  }
+
+
+  requestAnimationFrame(
+    animarFacultad
+  );
+
+}
+
+
+
+requestAnimationFrame(
+  animarFacultad
+);
+
+
+
+restablecerFacultad.addEventListener(
+  "click",
+  () => {
+
+    detenerSonidoFacultad();
+
+
+    camaraFacultad.x =
+      0;
+
+
+    camaraFacultad.y =
+      0;
+
+
+    camaraFacultad.z =
+      350;
+
+
+    camaraFacultad.yaw =
+      0;
+
+
+    camaraFacultad.pitch =
+      0;
+
+
+    limpiarHuellasFacultad();
+
+
+    teclasFacultad.clear();
+
+
+    regenerarFacultad();
+
+
+    actualizarCamaraFacultad();
+
+
+    escenarioFacultad.focus();
+
+  }
+);
+
+
+
+/* =====================================================
+   CASA DE RIO
+===================================================== */
+
+const escenarioRio =
+  document.getElementById(
+    "escenarioRio"
+  );
+
+
+const conexionesRio =
+  document.getElementById(
+    "conexionesRio"
+  );
+
+
+const elementosRio =
+  Array.from(
+    document.querySelectorAll(
+      ".nodo-rio"
+    )
+  );
+
+
+const restablecerRio =
+  document.getElementById(
+    "restablecerRio"
+  );
+
+
+let rioInicializado =
+  false;
+
+
+
+/* =====================================================
+   TAMAÑO INDIVIDUAL - CASA DE RIO
+===================================================== */
+
+const tamanosRio = [
+
+  100,  // Charly
+
+  165,  // Clarita
+
+  250,  // Luna
+
+  165,  // Pintura
+
+  350,  // Rio
+
+  165,  // Viento
+
+  165,  // Air Frier
+
+  50   // Cerveza
+
+];
+
+
+
+const nodosRio =
+  elementosRio.map(
+    (
+      elemento,
+      indice
+    ) => {
+
+      const tamano =
+        tamanosRio[
+          indice
+        ];
+
+
+      elemento.style.width =
+        `${tamano}px`;
+
+
+      elemento.style.height =
+        `${tamano}px`;
+
+
+      return {
+
+        elemento,
+
+        x: 0,
+
+        y: 0,
+
+        vx: 0,
+
+        vy: 0,
+
+        arrastrando:
+          false
+
+      };
+
+    }
+  );
+
+
+
+const enlacesRio = [
+
+  [0,1],
+
+  [1,2],
+
+  [2,3],
+
+  [3,4],
+
+  [4,5],
+
+  [5,6],
+
+  [6,7],
+
+  [7,0],
+
+  [0,4],
+
+  [1,5],
+
+  [2,6],
+
+  [3,7]
+
+];
+
+
+
+const lineasRio =
+  enlacesRio.map(
+    () => {
+
+      const linea =
+        document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "line"
+        );
+
+
+      linea.setAttribute(
+        "class",
+        "linea-rio"
+      );
+
+
+      conexionesRio.appendChild(
+        linea
+      );
+
+
+      return linea;
+
+    }
+  );
+
+
+/*
+   Cada conexión conserva por unos instantes la tensión
+   máxima reciente. Así, cuando una relación se estira,
+   la línea se vuelve más visible y luego vuelve lentamente
+   a su intensidad normal.
+*/
+
+const memoriaTensionRio =
+  enlacesRio.map(
+    () => 0
+  );
+
+
+
+function posicionesInicialesRio() {
+
+  const rect =
+    escenarioRio
+      .getBoundingClientRect();
+
+
+  const posiciones = [
+
+    [.20,.30],
+
+    [.42,.20],
+
+    [.68,.26],
+
+    [.80,.44],
+
+    [.69,.66],
+
+    [.48,.72],
+
+    [.27,.66],
+
+    [.17,.48]
+
+  ];
+
+
+  nodosRio.forEach(
+    (
+      nodo,
+      indice
+    ) => {
+
+      nodo.x =
+        rect.width *
+        posiciones[indice][0];
+
+
+      nodo.y =
+        rect.height *
+        posiciones[indice][1];
+
+
+      nodo.vx =
+        0;
+
+
+      nodo.vy =
+        0;
+
+    }
+  );
+
+}
+
+
+
+function dibujarRio() {
+
+  const rect =
+    escenarioRio
+      .getBoundingClientRect();
+
+
+  const distanciaIdeal =
+    Math.min(
+      rect.width,
+      rect.height
+    ) *
+    .28;
+
+
+  nodosRio.forEach(
+    nodo => {
+
+      nodo.elemento.style.left =
+        `${nodo.x}px`;
+
+
+      nodo.elemento.style.top =
+        `${nodo.y}px`;
+
+    }
+  );
+
+
+  enlacesRio.forEach(
+    (
+      enlace,
+      indice
+    ) => {
+
+      const a =
+        nodosRio[
+          enlace[0]
+        ];
+
+
+      const b =
+        nodosRio[
+          enlace[1]
+        ];
+
+
+      const linea =
+        lineasRio[
+          indice
+        ];
+
+
+      linea.setAttribute(
+        "x1",
+        a.x
+      );
+
+
+      linea.setAttribute(
+        "y1",
+        a.y
+      );
+
+
+      linea.setAttribute(
+        "x2",
+        b.x
+      );
+
+
+      linea.setAttribute(
+        "y2",
+        b.y
+      );
+
+
+      const distancia =
+        Math.hypot(
+          b.x - a.x,
+          b.y - a.y
+        );
+
+
+      const tensionActual =
+        Math.min(
+          1,
+          Math.max(
+            0,
+            (
+              distancia -
+              distanciaIdeal
+            ) /
+            distanciaIdeal
+          ) *
+          1.7
+        );
+
+
+      memoriaTensionRio[indice] =
+        Math.max(
+          tensionActual,
+          memoriaTensionRio[indice] *
+          .965
+        );
+
+
+      const memoria =
+        memoriaTensionRio[indice];
+
+
+      const alpha =
+        .20 +
+        memoria *
+        .54;
+
+
+      const grosor =
+        1.2 +
+        memoria *
+        2.3;
+
+
+      linea.style.stroke =
+        `rgba(90, 48, 54, ${alpha})`;
+
+
+      linea.style.strokeWidth =
+        `${grosor}`;
+
+    }
+  );
+
+}
+
+
+
+function actualizarRio() {
+
+  if (
+    !rioInicializado ||
+    espacioActivo !== "rio"
+  ) {
+    return;
+  }
+
+
+  const rect =
+    escenarioRio
+      .getBoundingClientRect();
+
+
+  const distanciaIdeal =
+    Math.min(
+      rect.width,
+      rect.height
+    ) *
+    .28;
+
+
+
+  enlacesRio.forEach(
+    enlace => {
+
+      const a =
+        nodosRio[
+          enlace[0]
+        ];
+
+
+      const b =
+        nodosRio[
+          enlace[1]
+        ];
+
+
+      const dx =
+        b.x -
+        a.x;
+
+
+      const dy =
+        b.y -
+        a.y;
+
+
+      const distancia =
+        Math.max(
+          1,
+          Math.hypot(
+            dx,
+            dy
+          )
+        );
+
+
+      const fuerza =
+        (
+          distancia -
+          distanciaIdeal
+        ) *
+        .00085;
+
+
+      const fx =
+        dx /
+        distancia *
+        fuerza;
+
+
+      const fy =
+        dy /
+        distancia *
+        fuerza;
+
+
+      if (
+        !a.arrastrando
+      ) {
+
+        a.vx += fx;
+
+        a.vy += fy;
+
+      }
+
+
+      if (
+        !b.arrastrando
+      ) {
+
+        b.vx -= fx;
+
+        b.vy -= fy;
+
+      }
+
+    }
+  );
+
+
+
+  for (
+    let i = 0;
+
+    i <
+    nodosRio.length;
+
+    i++
+  ) {
+
+    for (
+      let j =
+        i + 1;
+
+      j <
+      nodosRio.length;
+
+      j++
+    ) {
+
+      const a =
+        nodosRio[i];
+
+
+      const b =
+        nodosRio[j];
+
+
+      const dx =
+        b.x -
+        a.x;
+
+
+      const dy =
+        b.y -
+        a.y;
+
+
+      const distancia =
+        Math.max(
+          25,
+          Math.hypot(
+            dx,
+            dy
+          )
+        );
+
+
+      if (
+        distancia <
+        180
+      ) {
+
+        const fuerza =
+          (
+            180 -
+            distancia
+          ) *
+          .001;
+
+
+        const fx =
+          dx /
+          distancia *
+          fuerza;
+
+
+        const fy =
+          dy /
+          distancia *
+          fuerza;
+
+
+        if (
+          !a.arrastrando
+        ) {
+
+          a.vx -= fx;
+
+          a.vy -= fy;
+
+        }
+
+
+        if (
+          !b.arrastrando
+        ) {
+
+          b.vx += fx;
+
+          b.vy += fy;
+
+        }
+
+      }
+
+    }
+
+  }
+
+
+
+  nodosRio.forEach(
+    nodo => {
+
+      if (
+        nodo.arrastrando
+      ) {
+        return;
+      }
+
+
+      nodo.vx *=
+        .94;
+
+
+      nodo.vy *=
+        .94;
+
+
+      nodo.x +=
+        nodo.vx;
+
+
+      nodo.y +=
+        nodo.vy;
+
+
+      nodo.x =
+        Math.max(
+
+          75,
+
+          Math.min(
+            rect.width -
+            75,
+
+            nodo.x
+          )
+
+        );
+
+
+      nodo.y =
+        Math.max(
+
+          105,
+
+          Math.min(
+            rect.height -
+            75,
+
+            nodo.y
+          )
+
+        );
+
+    }
+  );
+
+}
+
+
+
+
+
+
+/* =====================================================
+   SONIDO REACTIVO - CASA DE RIO
+
+   No hay sonido de ambiente permanente.
+   El lugar solo suena cuando la persona altera la red.
+
+   - Arrastrar un nodo activa dos tonos ligados.
+   - La velocidad vuelve el sonido más presente.
+   - La tensión de las conexiones modifica frecuencia y timbre.
+   - La posición horizontal mueve el sonido en estéreo.
+===================================================== */
+
+let contextoAudioRio =
+  null;
+
+
+let gananciaMaestraRio =
+  null;
+
+
+const sonidosRioActivos =
+  new Map();
+
+
+function prepararSonidoRio() {
+
+  if (
+    contextoAudioRio
+  ) {
+
+    if (
+      contextoAudioRio.state ===
+      "suspended"
+    ) {
+
+      contextoAudioRio.resume();
+
+    }
+
+    return;
+
+  }
+
+
+  const AudioContexto =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+
+  if (
+    !AudioContexto
+  ) {
+    return;
+  }
+
+
+  contextoAudioRio =
+    new AudioContexto();
+
+
+  gananciaMaestraRio =
+    contextoAudioRio.createGain();
+
+
+  /* Rio queda al 50% del volumen reforzado anterior. */
+  gananciaMaestraRio.gain.value =
+    1.5;
+
+
+  const compresor =
+    contextoAudioRio.createDynamicsCompressor();
+
+
+  compresor.threshold.value =
+    -18;
+
+
+  compresor.knee.value =
+    18;
+
+
+  compresor.ratio.value =
+    8;
+
+
+  compresor.attack.value =
+    .003;
+
+
+  compresor.release.value =
+    .20;
+
+
+  gananciaMaestraRio
+    .connect(
+      compresor
+    )
+    .connect(
+      contextoAudioRio.destination
+    );
+
+}
+
+
+function tensionSonoraRio(
+  nodo
+) {
+
+  const rect =
+    escenarioRio
+      .getBoundingClientRect();
+
+
+  const distanciaIdeal =
+    Math.min(
+      rect.width,
+      rect.height
+    ) * .28;
+
+
+  let suma =
+    0;
+
+
+  let cantidad =
+    0;
+
+
+  enlacesRio.forEach(
+    enlace => {
+
+      const a =
+        nodosRio[
+          enlace[0]
+        ];
+
+
+      const b =
+        nodosRio[
+          enlace[1]
+        ];
+
+
+      if (
+        a !== nodo &&
+        b !== nodo
+      ) {
+        return;
+      }
+
+
+      const distancia =
+        Math.hypot(
+          b.x - a.x,
+          b.y - a.y
+        );
+
+
+      suma +=
+        Math.max(
+          0,
+          distancia -
+          distanciaIdeal
+        );
+
+
+      cantidad++;
+
+    }
+  );
+
+
+  if (
+    cantidad === 0
+  ) {
+    return 0;
+  }
+
+
+  return limitar(
+    suma /
+    (cantidad * 220),
+    0,
+    1
+  );
+
+}
+
+
+function comenzarSonidoRio(
+  nodo,
+  indice,
+  evento
+) {
+
+  prepararSonidoRio();
+
+
+  if (
+    !contextoAudioRio
+  ) {
+    return;
+  }
+
+
+  detenerSonidoRio(
+    nodo
+  );
+
+
+  const osc1 =
+    contextoAudioRio.createOscillator();
+
+
+  const osc2 =
+    contextoAudioRio.createOscillator();
+
+
+  const filtro =
+    contextoAudioRio.createBiquadFilter();
+
+
+  const ganancia =
+    contextoAudioRio.createGain();
+
+
+  const paneo =
+    typeof contextoAudioRio.createStereoPanner ===
+    "function"
+      ? contextoAudioRio.createStereoPanner()
+      : contextoAudioRio.createGain();
+
+
+  const base =
+    92 +
+    indice * 12;
+
+
+  osc1.type =
+    "sine";
+
+
+  osc2.type =
+    "triangle";
+
+
+  osc1.frequency.value =
+    base;
+
+
+  osc2.frequency.value =
+    base * 1.49;
+
+
+  filtro.type =
+    "bandpass";
+
+
+  filtro.frequency.value =
+    300;
+
+
+  filtro.Q.value =
+    .75;
+
+
+  ganancia.gain.value =
+    .0001;
+
+
+  osc1
+    .connect(
+      filtro
+    );
+
+
+  osc2
+    .connect(
+      filtro
+    );
+
+
+  filtro
+    .connect(
+      ganancia
+    )
+    .connect(
+      paneo
+    )
+    .connect(
+      gananciaMaestraRio
+    );
+
+
+  osc1.start();
+
+
+  osc2.start();
+
+
+  const ahora =
+    contextoAudioRio.currentTime;
+
+
+  ganancia.gain
+    .setTargetAtTime(
+      .008,
+      ahora,
+      .025
+    );
+
+
+  sonidosRioActivos.set(
+    nodo,
+    {
+      osc1,
+      osc2,
+      filtro,
+      ganancia,
+      paneo,
+      base,
+      ultimoX: evento.clientX,
+      ultimoY: evento.clientY,
+      ultimoTiempo: performance.now()
+    }
+  );
+
+}
+
+
+function actualizarSonidoRio(
+  nodo,
+  evento
+) {
+
+  const sonido =
+    sonidosRioActivos.get(
+      nodo
+    );
+
+
+  if (
+    !sonido ||
+    !contextoAudioRio
+  ) {
+    return;
+  }
+
+
+  const ahoraTiempo =
+    performance.now();
+
+
+  const dt =
+    Math.max(
+      8,
+      ahoraTiempo -
+      sonido.ultimoTiempo
+    );
+
+
+  const distancia =
+    Math.hypot(
+      evento.clientX -
+      sonido.ultimoX,
+      evento.clientY -
+      sonido.ultimoY
+    );
+
+
+  const velocidad =
+    limitar(
+      distancia /
+      dt * 5.5,
+      0,
+      1
+    );
+
+
+  const tension =
+    tensionSonoraRio(
+      nodo
+    );
+
+
+  const ahora =
+    contextoAudioRio.currentTime;
+
+
+  sonido.osc1.frequency
+    .setTargetAtTime(
+      sonido.base +
+      tension * 115 +
+      velocidad * 36,
+      ahora,
+      .035
+    );
+
+
+  sonido.osc2.frequency
+    .setTargetAtTime(
+      sonido.base * 1.49 +
+      tension * 165 +
+      velocidad * 52,
+      ahora,
+      .035
+    );
+
+
+  sonido.filtro.frequency
+    .setTargetAtTime(
+      260 +
+      tension * 1050 +
+      velocidad * 620,
+      ahora,
+      .04
+    );
+
+
+  sonido.ganancia.gain
+    .setTargetAtTime(
+      .004 +
+      velocidad * .033 +
+      tension * .028,
+      ahora,
+      .035
+    );
+
+
+  if (
+    sonido.paneo &&
+    sonido.paneo.pan
+  ) {
+
+    const rect =
+      escenarioRio
+        .getBoundingClientRect();
+
+
+    sonido.paneo.pan
+      .setTargetAtTime(
+        limitar(
+          (
+            (evento.clientX - rect.left) /
+            Math.max(1, rect.width)
+          ) * 2 - 1,
+          -.82,
+          .82
+        ),
+        ahora,
+        .04
+      );
+
+  }
+
+
+  sonido.ultimoX =
+    evento.clientX;
+
+
+  sonido.ultimoY =
+    evento.clientY;
+
+
+  sonido.ultimoTiempo =
+    ahoraTiempo;
+
+}
+
+
+function detenerSonidoRio(
+  nodo
+) {
+
+  const sonido =
+    sonidosRioActivos.get(
+      nodo
+    );
+
+
+  if (
+    !sonido ||
+    !contextoAudioRio
+  ) {
+    return;
+  }
+
+
+  sonidosRioActivos.delete(
+    nodo
+  );
+
+
+  const ahora =
+    contextoAudioRio.currentTime;
+
+
+  sonido.ganancia.gain
+    .cancelScheduledValues(
+      ahora
+    );
+
+
+  sonido.ganancia.gain
+    .setTargetAtTime(
+      .0001,
+      ahora,
+      .05
+    );
+
+
+  setTimeout(
+    () => {
+
+      try {
+        sonido.osc1.stop();
+      } catch {}
+
+
+      try {
+        sonido.osc2.stop();
+      } catch {}
+
+    },
+    220
+  );
+
+}
+
+
+function detenerTodosSonidosRio() {
+
+  Array.from(
+    sonidosRioActivos.keys()
+  ).forEach(
+    nodo =>
+      detenerSonidoRio(
+        nodo
+      )
+  );
+
+}
+
+
+nodosRio.forEach(
+  (
+    nodo,
+    indice
+  ) => {
+
+    nodo.elemento.addEventListener(
+      "pointerdown",
+      evento => {
+
+        if (
+          evento.button !== 0
+        ) {
+          return;
+        }
+
+
+        evento.preventDefault();
+
+
+        nodo.arrastrando =
+          true;
+
+
+        nodo.vx =
+          0;
+
+
+        nodo.vy =
+          0;
+
+
+        nodo.elemento.classList.add(
+          "arrastrando"
+        );
+
+
+        nodo.elemento.setPointerCapture(
+          evento.pointerId
+        );
+
+
+        comenzarSonidoRio(
+          nodo,
+          indice,
+          evento
+        );
+
+      }
+    );
+
+
+
+    nodo.elemento.addEventListener(
+      "pointermove",
+      evento => {
+
+        if (
+          !nodo.arrastrando
+        ) {
+          return;
+        }
+
+
+        evento.preventDefault();
+
+
+        const rect =
+          escenarioRio
+            .getBoundingClientRect();
+
+
+        nodo.x =
+          evento.clientX -
+          rect.left;
+
+
+        nodo.y =
+          evento.clientY -
+          rect.top;
+
+
+        dibujarRio();
+
+
+        actualizarSonidoRio(
+          nodo,
+          evento
+        );
+
+      }
+    );
+
+
+
+    function soltarRio(
+      evento
+    ) {
+
+      if (
+        !nodo.arrastrando
+      ) {
+        return;
+      }
+
+
+      nodo.arrastrando =
+        false;
+
+
+      detenerSonidoRio(
+        nodo
+      );
+
+
+      nodo.elemento.classList.remove(
+        "arrastrando"
+      );
+
+
+      if (
+        nodo.elemento.hasPointerCapture(
+          evento.pointerId
+        )
+      ) {
+
+        nodo.elemento.releasePointerCapture(
+          evento.pointerId
+        );
+
+      }
+
+    }
+
+
+    nodo.elemento.addEventListener(
+      "pointerup",
+      soltarRio
+    );
+
+
+    nodo.elemento.addEventListener(
+      "pointercancel",
+      soltarRio
+    );
+
+  }
+);
+
+
+
+function inicializarRio() {
+
+  if (
+    rioInicializado
+  ) {
+    return;
+  }
+
+
+  const rect =
+    escenarioRio
+      .getBoundingClientRect();
+
+
+  if (
+    rect.width <= 0 ||
+    rect.height <= 0
+  ) {
+    return;
+  }
+
+
+  posicionesInicialesRio();
+
+
+  rioInicializado =
+    true;
+
+
+  dibujarRio();
+
+}
+
+
+
+restablecerRio.addEventListener(
+  "click",
+  () => {
+
+    detenerTodosSonidosRio();
+
+
+    memoriaTensionRio.fill(
+      0
+    );
+
+
+    posicionesInicialesRio();
+
+    dibujarRio();
+
+  }
+);
+
+
+
+function animarRio() {
+
+  if (
+    rioInicializado &&
+    espacioActivo === "rio"
+  ) {
+
+    actualizarRio();
+
+    dibujarRio();
+
+  }
+
+
+  requestAnimationFrame(
+    animarRio
+  );
+
+}
+
+
+
+requestAnimationFrame(
+  animarRio
+);
+
+
+
+/* =====================================================
+   FERIA
+===================================================== */
+
+const escenarioFeria =
+  document.getElementById(
+    "escenarioFeria"
+  );
+
+
+const elementosFeria =
+  Array.from(
+    document.querySelectorAll(
+      ".objeto-feria"
+    )
+  );
+
+
+const restablecerFeria =
+  document.getElementById(
+    "restablecerFeria"
+  );
+
+
+let feriaInicializada =
+  false;
+
+
+
+const configuracionFeria = [
+
+  {
+
+    carril: .28,
+
+    velocidad: 52,
+
+    ciclo: 10,
+
+    pausa: 1.8
+
+  },
+
+
+  {
+
+    carril: .40,
+
+    velocidad: 112,
+
+    ciclo: 14,
+
+    pausa: 0
+
+  },
+
+
+  {
+
+    carril: .56,
+
+    velocidad: 38,
+
+    ciclo: 8,
+
+    pausa: 2.6
+
+  },
+
+
+  {
+
+    carril: .70,
+
+    velocidad: 86,
+
+    ciclo: 12,
+
+    pausa: 1.2
+
+  },
+
+
+  {
+
+    carril: .34,
+
+    velocidad: 158,
+
+    ciclo: 16,
+
+    pausa: 0
+
+  },
+
+
+  {
+
+    carril: .63,
+
+    velocidad: 68,
+
+    ciclo: 11,
+
+    pausa: 3
+
+  },
+
+
+  {
+
+    carril: .48,
+
+    velocidad: 96,
+
+    ciclo: 13,
+
+    pausa: .7
+
+  },
+
+
+  {
+
+    carril: .74,
+
+    velocidad: 44,
+
+    ciclo: 9,
+
+    pausa: 1.6
+
+  },
+
+
+  {
+
+    carril: .25,
+
+    velocidad: 126,
+
+    ciclo: 15,
+
+    pausa: 0
+
+  },
+
+
+  {
+
+    carril: .58,
+
+    velocidad: 74,
+
+    ciclo: 12.5,
+
+    pausa: 2.1
+
+  }
+
+];
+
+
+
+/* =====================================================
+   TAMAÑO ALEATORIO - FERIA
+
+   Cada imagen recibe un tamaño distinto al aparecer.
+   Podés cambiar 100 y 260 si después querés reducir
+   o ampliar el rango de tamaños posibles.
+===================================================== */
+
+function tamanoAleatorioFeria() {
+
+  const minimo =
+    100;
+
+
+  const maximo =
+    260;
+
+
+  return Math.floor(
+    minimo +
+    Math.random() *
+    (
+      maximo -
+      minimo
+    )
+  );
+
+}
+
+
+
+const objetosFeria =
+  elementosFeria.map(
+    (
+      elemento,
+      indice
+    ) => {
+
+      const config =
+        configuracionFeria[
+          indice
+        ];
+
+
+      const tamano =
+        tamanoAleatorioFeria();
+
+
+      elemento.style.width =
+        `${tamano}px`;
+
+
+      elemento.style.height =
+        `${tamano}px`;
+
+
+      return {
+
+        elemento,
+
+        x: 0,
+
+        y: 0,
+
+        tamano,
+
+        carrilY: 0,
+
+        velocidadBase:
+          config.velocidad,
+
+        velocidad:
+          config.velocidad,
+
+        ciclo:
+          config.ciclo,
+
+        pausa:
+          config.pausa,
+
+        desfase:
+          indice * 2.3,
+
+        arrastrando:
+          false,
+
+        reintegrando:
+          false,
+
+        huella:
+          null
+
+      };
+
+    }
+  );
+
+
+
+function eliminarHuellaFeria(
+  objeto
+) {
+
+  if (
+    !objeto.huella
+  ) {
+    return;
+  }
+
+
+  objeto.huella.remove();
+
+
+  objeto.huella =
+    null;
+
+}
+
+
+function crearHuellaFeria(
+  objeto
+) {
+
+  eliminarHuellaFeria(
+    objeto
+  );
+
+
+  const huella =
+    document.createElement(
+      "div"
+    );
+
+
+  huella.className =
+    "huella-feria";
+
+
+  huella.style.left =
+    `${objeto.x}px`;
+
+
+  huella.style.top =
+    `${objeto.y}px`;
+
+
+  huella.style.width =
+    `${objeto.tamano}px`;
+
+
+  huella.style.height =
+    `${objeto.tamano}px`;
+
+
+  const original =
+    objeto.elemento.querySelector(
+      ".imagen-feria"
+    );
+
+
+  const imagen =
+    document.createElement(
+      "img"
+    );
+
+
+  imagen.src =
+    original.src;
+
+
+  imagen.alt =
+    "";
+
+
+  imagen.draggable =
+    false;
+
+
+  huella.appendChild(
+    imagen
+  );
+
+
+  escenarioFeria.appendChild(
+    huella
+  );
+
+
+  objeto.huella =
+    huella;
+
+}
+
+
+function desvanecerHuellaFeria(
+  objeto
+) {
+
+  const huella =
+    objeto.huella;
+
+
+  if (
+    !huella
+  ) {
+    return;
+  }
+
+
+  objeto.huella =
+    null;
+
+
+  requestAnimationFrame(
+    () => {
+
+      huella.classList.add(
+        "desvaneciendo"
+      );
+
+    }
+  );
+
+
+  setTimeout(
+    () => {
+
+      huella.remove();
+
+    },
+    1500
+  );
+
+}
+
+
+function limpiarHuellasFeria() {
+
+  escenarioFeria
+    .querySelectorAll(
+      ".huella-feria"
+    )
+    .forEach(
+      huella =>
+        huella.remove()
+    );
+
+
+  objetosFeria.forEach(
+    objeto => {
+
+      objeto.huella =
+        null;
+
+    }
+  );
+
+}
+
+
+function posicionesInicialesFeria() {
+
+  limpiarHuellasFeria();
+
+
+  const rect =
+    escenarioFeria
+      .getBoundingClientRect();
+
+
+  objetosFeria.forEach(
+    (
+      objeto,
+      indice
+    ) => {
+
+      const config =
+        configuracionFeria[
+          indice
+        ];
+
+
+      const tamano =
+        tamanoAleatorioFeria();
+
+
+      objeto.tamano =
+        tamano;
+
+
+      objeto.elemento.style.width =
+        `${tamano}px`;
+
+
+      objeto.elemento.style.height =
+        `${tamano}px`;
+
+
+      objeto.carrilY =
+        rect.height *
+        config.carril;
+
+
+      objeto.y =
+        objeto.carrilY;
+
+
+      objeto.x =
+        rect.width *
+        (
+          (indice + .5) /
+          objetosFeria.length
+        );
+
+
+      objeto.velocidad =
+        objeto.velocidadBase;
+
+
+      objeto.arrastrando =
+        false;
+
+
+      objeto.reintegrando =
+        false;
+
+
+      objeto.elemento.classList.remove(
+        "arrastrando"
+      );
+
+    }
+  );
+
+}
+
+
+
+function dibujarFeria() {
+
+  objetosFeria.forEach(
+    objeto => {
+
+      objeto.elemento.style.left =
+        `${objeto.x}px`;
+
+
+      objeto.elemento.style.top =
+        `${objeto.y}px`;
+
+    }
+  );
+
+}
+
+
+
+function feriaEnPausa(
+  objeto,
+  tiempo
+) {
+
+  if (
+    objeto.pausa <= 0
+  ) {
+    return false;
+  }
+
+
+  return (
+    (
+      tiempo +
+      objeto.desfase
+    ) %
+    objeto.ciclo
+  ) <
+  objeto.pausa;
+
+}
+
+
+
+function actualizarFeria(
+  delta,
+  tiempo
+) {
+
+  if (
+    !feriaInicializada ||
+    espacioActivo !== "feria"
+  ) {
+    return;
+  }
+
+
+  const rect =
+    escenarioFeria
+      .getBoundingClientRect();
+
+
+  const segundos =
+    tiempo /
+    1000;
+
+
+  objetosFeria.forEach(
+    objeto => {
+
+      if (
+        objeto.arrastrando
+      ) {
+        return;
+      }
+
+
+      if (
+        objeto.reintegrando
+      ) {
+
+        objeto.y +=
+          (
+            objeto.carrilY -
+            objeto.y
+          ) *
+          .055;
+
+
+        objeto.velocidad +=
+          (
+            objeto.velocidadBase -
+            objeto.velocidad
+          ) *
+          .045;
+
+
+        if (
+          Math.abs(
+            objeto.y -
+            objeto.carrilY
+          ) <
+          1
+
+          &&
+
+          Math.abs(
+            objeto.velocidad -
+            objeto.velocidadBase
+          ) <
+          .5
+        ) {
+
+          objeto.y =
+            objeto.carrilY;
+
+
+          objeto.velocidad =
+            objeto.velocidadBase;
+
+
+          objeto.reintegrando =
+            false;
+
+
+          desvanecerHuellaFeria(
+            objeto
+          );
+
+        }
+
+      }
+
+
+      if (
+        !objeto.reintegrando &&
+        feriaEnPausa(
+          objeto,
+          segundos
+        )
+      ) {
+
+        return;
+
+      }
+
+
+      objeto.x +=
+        objeto.velocidad *
+        delta;
+
+
+      if (
+        objeto.x >
+        rect.width +
+        objeto.tamano / 2 +
+        20
+      ) {
+
+        const tamano =
+          tamanoAleatorioFeria();
+
+
+        objeto.tamano =
+          tamano;
+
+
+        objeto.elemento.style.width =
+          `${tamano}px`;
+
+
+        objeto.elemento.style.height =
+          `${tamano}px`;
+
+
+        objeto.x =
+          -tamano / 2 -
+          20;
+
+
+        objeto.y =
+          objeto.carrilY;
+
+      }
+
+    }
+  );
+
+}
+
+
+
+
+
+
+/* =====================================================
+   SONIDO REACTIVO - FERIA
+
+   La circulación automática permanece en silencio.
+   Feria solo suena cuando la persona interrumpe el flujo.
+
+   - Tomar una imagen produce un pulso breve.
+   - Arrastrarla activa un tono pulsante que sigue el gesto.
+   - Soltarla produce otro pulso y el sonido desaparece.
+===================================================== */
+
+let contextoAudioFeria =
+  null;
+
+
+let gananciaMaestraFeria =
+  null;
+
+
+const sonidosFeriaActivos =
+  new Map();
+
+
+function prepararSonidoFeria() {
+
+  if (
+    contextoAudioFeria
+  ) {
+
+    if (
+      contextoAudioFeria.state ===
+      "suspended"
+    ) {
+
+      contextoAudioFeria.resume();
+
+    }
+
+    return;
+
+  }
+
+
+  const AudioContexto =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+
+  if (
+    !AudioContexto
+  ) {
+    return;
+  }
+
+
+  contextoAudioFeria =
+    new AudioContexto();
+
+
+  gananciaMaestraFeria =
+    contextoAudioFeria.createGain();
+
+
+  /* Feria queda al 50% del volumen reforzado anterior. */
+  gananciaMaestraFeria.gain.value =
+    1.5;
+
+
+  const compresor =
+    contextoAudioFeria.createDynamicsCompressor();
+
+
+  compresor.threshold.value =
+    -18;
+
+
+  compresor.knee.value =
+    18;
+
+
+  compresor.ratio.value =
+    8;
+
+
+  compresor.attack.value =
+    .003;
+
+
+  compresor.release.value =
+    .20;
+
+
+  gananciaMaestraFeria
+    .connect(
+      compresor
+    )
+    .connect(
+      contextoAudioFeria.destination
+    );
+
+}
+
+
+function pulsoFeria(
+  frecuencia,
+  posicionX
+) {
+
+  prepararSonidoFeria();
+
+
+  if (
+    !contextoAudioFeria
+  ) {
+    return;
+  }
+
+
+  const oscilador =
+    contextoAudioFeria.createOscillator();
+
+
+  const filtro =
+    contextoAudioFeria.createBiquadFilter();
+
+
+  const ganancia =
+    contextoAudioFeria.createGain();
+
+
+  const paneo =
+    typeof contextoAudioFeria.createStereoPanner ===
+    "function"
+      ? contextoAudioFeria.createStereoPanner()
+      : contextoAudioFeria.createGain();
+
+
+  const ahora =
+    contextoAudioFeria.currentTime;
+
+
+  oscilador.type =
+    "triangle";
+
+
+  oscilador.frequency
+    .setValueAtTime(
+      frecuencia,
+      ahora
+    );
+
+
+  oscilador.frequency
+    .exponentialRampToValueAtTime(
+      Math.max(
+        55,
+        frecuencia * .58
+      ),
+      ahora + .16
+    );
+
+
+  filtro.type =
+    "lowpass";
+
+
+  filtro.frequency.value =
+    1450;
+
+
+  ganancia.gain
+    .setValueAtTime(
+      .0001,
+      ahora
+    );
+
+
+  ganancia.gain
+    .linearRampToValueAtTime(
+      .055,
+      ahora + .012
+    );
+
+
+  ganancia.gain
+    .exponentialRampToValueAtTime(
+      .0001,
+      ahora + .19
+    );
+
+
+  if (
+    paneo &&
+    paneo.pan
+  ) {
+
+    const rect =
+      escenarioFeria
+        .getBoundingClientRect();
+
+
+    paneo.pan.value =
+      limitar(
+        (
+          posicionX /
+          Math.max(1, rect.width)
+        ) * 2 - 1,
+        -.88,
+        .88
+      );
+
+  }
+
+
+  oscilador
+    .connect(
+      filtro
+    )
+    .connect(
+      ganancia
+    )
+    .connect(
+      paneo
+    )
+    .connect(
+      gananciaMaestraFeria
+    );
+
+
+  oscilador.start(
+    ahora
+  );
+
+
+  oscilador.stop(
+    ahora + .21
+  );
+
+}
+
+
+function comenzarSonidoFeria(
+  objeto,
+  indice,
+  evento
+) {
+
+  prepararSonidoFeria();
+
+
+  if (
+    !contextoAudioFeria
+  ) {
+    return;
+  }
+
+
+  detenerSonidoFeria(
+    objeto
+  );
+
+
+  const oscilador =
+    contextoAudioFeria.createOscillator();
+
+
+  const lfo =
+    contextoAudioFeria.createOscillator();
+
+
+  const lfoGain =
+    contextoAudioFeria.createGain();
+
+
+  const filtro =
+    contextoAudioFeria.createBiquadFilter();
+
+
+  const ganancia =
+    contextoAudioFeria.createGain();
+
+
+  const paneo =
+    typeof contextoAudioFeria.createStereoPanner ===
+    "function"
+      ? contextoAudioFeria.createStereoPanner()
+      : contextoAudioFeria.createGain();
+
+
+  const base =
+    125 +
+    indice * 14;
+
+
+  oscilador.type =
+    "sawtooth";
+
+
+  oscilador.frequency.value =
+    base;
+
+
+  lfo.type =
+    "sine";
+
+
+  lfo.frequency.value =
+    4.2 +
+    indice * .13;
+
+
+  lfoGain.gain.value =
+    5;
+
+
+  filtro.type =
+    "bandpass";
+
+
+  filtro.frequency.value =
+    430;
+
+
+  filtro.Q.value =
+    .72;
+
+
+  ganancia.gain.value =
+    .0001;
+
+
+  lfo
+    .connect(
+      lfoGain
+    )
+    .connect(
+      oscilador.frequency
+    );
+
+
+  oscilador
+    .connect(
+      filtro
+    )
+    .connect(
+      ganancia
+    )
+    .connect(
+      paneo
+    )
+    .connect(
+      gananciaMaestraFeria
+    );
+
+
+  oscilador.start();
+
+
+  lfo.start();
+
+
+  sonidosFeriaActivos.set(
+    objeto,
+    {
+      oscilador,
+      lfo,
+      filtro,
+      ganancia,
+      paneo,
+      base,
+      ultimoX: evento.clientX,
+      ultimoY: evento.clientY,
+      ultimoTiempo: performance.now()
+    }
+  );
+
+
+  pulsoFeria(
+    220 +
+    indice * 12,
+    objeto.x
+  );
+
+}
+
+
+function actualizarSonidoFeria(
+  objeto,
+  evento
+) {
+
+  const sonido =
+    sonidosFeriaActivos.get(
+      objeto
+    );
+
+
+  if (
+    !sonido ||
+    !contextoAudioFeria
+  ) {
+    return;
+  }
+
+
+  const ahoraTiempo =
+    performance.now();
+
+
+  const dt =
+    Math.max(
+      8,
+      ahoraTiempo -
+      sonido.ultimoTiempo
+    );
+
+
+  const distancia =
+    Math.hypot(
+      evento.clientX -
+      sonido.ultimoX,
+      evento.clientY -
+      sonido.ultimoY
+    );
+
+
+  const velocidad =
+    limitar(
+      distancia /
+      dt * 5.8,
+      0,
+      1
+    );
+
+
+  const ahora =
+    contextoAudioFeria.currentTime;
+
+
+  sonido.oscilador.frequency
+    .setTargetAtTime(
+      sonido.base +
+      velocidad * 170,
+      ahora,
+      .028
+    );
+
+
+  sonido.filtro.frequency
+    .setTargetAtTime(
+      380 +
+      velocidad * 1450,
+      ahora,
+      .035
+    );
+
+
+  sonido.ganancia.gain
+    .setTargetAtTime(
+      .003 +
+      velocidad * .045,
+      ahora,
+      .03
+    );
+
+
+  if (
+    sonido.paneo &&
+    sonido.paneo.pan
+  ) {
+
+    const rect =
+      escenarioFeria
+        .getBoundingClientRect();
+
+
+    sonido.paneo.pan
+      .setTargetAtTime(
+        limitar(
+          (
+            (evento.clientX - rect.left) /
+            Math.max(1, rect.width)
+          ) * 2 - 1,
+          -.88,
+          .88
+        ),
+        ahora,
+        .035
+      );
+
+  }
+
+
+  sonido.ultimoX =
+    evento.clientX;
+
+
+  sonido.ultimoY =
+    evento.clientY;
+
+
+  sonido.ultimoTiempo =
+    ahoraTiempo;
+
+}
+
+
+function detenerSonidoFeria(
+  objeto
+) {
+
+  const sonido =
+    sonidosFeriaActivos.get(
+      objeto
+    );
+
+
+  if (
+    !sonido ||
+    !contextoAudioFeria
+  ) {
+    return;
+  }
+
+
+  sonidosFeriaActivos.delete(
+    objeto
+  );
+
+
+  const ahora =
+    contextoAudioFeria.currentTime;
+
+
+  sonido.ganancia.gain
+    .cancelScheduledValues(
+      ahora
+    );
+
+
+  sonido.ganancia.gain
+    .setTargetAtTime(
+      .0001,
+      ahora,
+      .045
+    );
+
+
+  setTimeout(
+    () => {
+
+      try {
+        sonido.oscilador.stop();
+      } catch {}
+
+
+      try {
+        sonido.lfo.stop();
+      } catch {}
+
+    },
+    210
+  );
+
+}
+
+
+function detenerTodosSonidosFeria() {
+
+  Array.from(
+    sonidosFeriaActivos.keys()
+  ).forEach(
+    objeto =>
+      detenerSonidoFeria(
+        objeto
+      )
+  );
+
+}
+
+
+objetosFeria.forEach(
+  (
+    objeto,
+    indice
+  ) => {
+
+    objeto.elemento.addEventListener(
+      "pointerdown",
+      evento => {
+
+        if (
+          evento.button !== 0
+        ) {
+          return;
+        }
+
+
+        evento.preventDefault();
+
+
+        objeto.arrastrando =
+          true;
+
+
+        objeto.reintegrando =
+          false;
+
+
+        objeto.velocidad =
+          0;
+
+
+        crearHuellaFeria(
+          objeto
+        );
+
+
+        objeto.elemento.classList.add(
+          "arrastrando"
+        );
+
+
+        objeto.elemento.setPointerCapture(
+          evento.pointerId
+        );
+
+
+        comenzarSonidoFeria(
+          objeto,
+          indice,
+          evento
+        );
+
+      }
+    );
+
+
+
+    objeto.elemento.addEventListener(
+      "pointermove",
+      evento => {
+
+        if (
+          !objeto.arrastrando
+        ) {
+          return;
+        }
+
+
+        evento.preventDefault();
+
+
+        const rect =
+          escenarioFeria
+            .getBoundingClientRect();
+
+
+        objeto.x =
+          evento.clientX -
+          rect.left;
+
+
+        objeto.y =
+          evento.clientY -
+          rect.top;
+
+
+        objeto.x =
+          Math.max(
+
+            40,
+
+            Math.min(
+              rect.width -
+              40,
+
+              objeto.x
+            )
+
+          );
+
+
+        objeto.y =
+          Math.max(
+
+            100,
+
+            Math.min(
+              rect.height -
+              60,
+
+              objeto.y
+            )
+
+          );
+
+
+        dibujarFeria();
+
+
+        actualizarSonidoFeria(
+          objeto,
+          evento
+        );
+
+      }
+    );
+
+
+
+    function soltarFeria(
+      evento
+    ) {
+
+      if (
+        !objeto.arrastrando
+      ) {
+        return;
+      }
+
+
+      objeto.arrastrando =
+        false;
+
+
+      pulsoFeria(
+        145 +
+        indice * 8,
+        objeto.x
+      );
+
+
+      detenerSonidoFeria(
+        objeto
+      );
+
+
+      objeto.reintegrando =
+        true;
+
+
+      objeto.velocidad =
+        8;
+
+
+      objeto.elemento.classList.remove(
+        "arrastrando"
+      );
+
+
+      if (
+        objeto.elemento.hasPointerCapture(
+          evento.pointerId
+        )
+      ) {
+
+        objeto.elemento.releasePointerCapture(
+          evento.pointerId
+        );
+
+      }
+
+    }
+
+
+    objeto.elemento.addEventListener(
+      "pointerup",
+      soltarFeria
+    );
+
+
+    objeto.elemento.addEventListener(
+      "pointercancel",
+      soltarFeria
+    );
+
+  }
+);
+
+
+
+function inicializarFeria() {
+
+  if (
+    feriaInicializada
+  ) {
+    return;
+  }
+
+
+  const rect =
+    escenarioFeria
+      .getBoundingClientRect();
+
+
+  if (
+    rect.width <= 0
+  ) {
+    return;
+  }
+
+
+  posicionesInicialesFeria();
+
+
+  feriaInicializada =
+    true;
+
+
+  dibujarFeria();
+
+}
+
+
+
+restablecerFeria.addEventListener(
+  "click",
+  () => {
+
+    detenerTodosSonidosFeria();
+
+
+    posicionesInicialesFeria();
+
+    dibujarFeria();
+
+  }
+);
+
+
+
+let anteriorFeria =
+  performance.now();
+
+
+
+function animarFeria(
+  tiempo
+) {
+
+  const delta =
+    Math.min(
+
+      40,
+
+      tiempo -
+      anteriorFeria
+
+    ) /
+    1000;
+
+
+  anteriorFeria =
+    tiempo;
+
+
+  if (
+    feriaInicializada &&
+    espacioActivo === "feria"
+  ) {
+
+    actualizarFeria(
+      delta,
+      tiempo
+    );
+
+
+    dibujarFeria();
+
+  }
+
+
+  requestAnimationFrame(
+    animarFeria
+  );
+
+}
+
+
+
+requestAnimationFrame(
+  animarFeria
+);
+
+
+
+/* =====================================================
+   CAMBIO DE TAMAÑO DE VENTANA
+===================================================== */
+
+window.addEventListener(
+  "resize",
+  () => {
+
+    if (
+      rioInicializado
+    ) {
+
+      posicionesInicialesRio();
+
+      dibujarRio();
+
+    }
+
+
+    if (
+      feriaInicializada
+    ) {
+
+      posicionesInicialesFeria();
+
+      dibujarFeria();
+
+    }
+
+  }
+);
+
+</script>
+
+
+</body>
+
+</html>

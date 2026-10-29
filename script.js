@@ -125,7 +125,14 @@ wordStates.forEach((state) => {
     state.paused = false;
   });
 
-  state.element.addEventListener("click", () => selectContext(state.element));
+  state.element.addEventListener("click", () => {
+    if (state.element.dataset.projectUrl) {
+      window.location.assign(state.element.dataset.projectUrl);
+      return;
+    }
+
+    selectContext(state.element);
+  });
 });
 
 document.querySelector("[data-close-context]").addEventListener("click", clearContext);

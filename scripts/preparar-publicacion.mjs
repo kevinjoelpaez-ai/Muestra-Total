@@ -15,6 +15,12 @@ if (
 
 const publicFiles = ["index.html", "styles.css", "script.js"];
 const publicDirectories = ["contenido", "assets"];
+const publicProjects = [
+  {
+    source: "Vuelta por el universo",
+    destination: path.join("proyectos", "vuelta-por-el-universo"),
+  },
+];
 
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
@@ -27,6 +33,14 @@ for (const directory of publicDirectories) {
   await cp(path.join(projectDirectory, directory), path.join(outputDirectory, directory), {
     recursive: true,
   });
+}
+
+for (const project of publicProjects) {
+  await cp(
+    path.join(projectDirectory, project.source),
+    path.join(outputDirectory, project.destination),
+    { recursive: true },
+  );
 }
 
 console.log("Publicación preparada en dist/");

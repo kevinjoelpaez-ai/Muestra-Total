@@ -11,6 +11,7 @@ const recordDialog = document.querySelector("[data-record-dialog]");
 const recordTitle = document.querySelector("[data-record-title]");
 const recordBody = document.querySelector("[data-record-body]");
 const recordBack = document.querySelector("[data-record-back]");
+const recordRandom = document.querySelector("[data-random-next]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let lastFrame = performance.now();
@@ -19,6 +20,7 @@ let catalogRecords = [];
 let catalogById = new Map();
 let recordTrail = [];
 let currentRecordId = null;
+let randomModeActive = false;
 
 const wordStates = driftWords.map((element, index) => ({
   element,
@@ -120,6 +122,26 @@ function beginDrift() {
   driftStatus.textContent = `La deriva comienza cerca de “${nextWord.textContent}”.`;
 }
 
+function openRandomRecord({ start = false } = {}) {
+  if (!catalogRecords.length) {
+    driftStatus.textContent = "El catálogo todavía se está cargando.";
+    return;
+  }
+
+  clearContext();
+  if (indexDialog.open) indexDialog.close();
+
+  if (start) {
+    if (recordDialog.open) recordDialog.close();
+    recordTrail = [];
+    currentRecordId = null;
+  }
+
+  const record = catalogRecords[Math.floor(Math.random() * catalogRecords.length)];
+  openRecord(record, { track: !start, mode: "random" });
+  driftStatus.textContent = `Encuentro aleatorio: “${displayName(record)}”.`;
+}
+
 function fileNameFromPath(filePath) {
   const parts = filePath.split("/");
   return decodeURIComponent(parts.at(-1) || filePath).replace(/\.[^.]+$/, "");
@@ -173,7 +195,7 @@ function renderContextResults(word) {
     button.append(name, summary);
     button.addEventListener("click", () => {
       clearContext();
-      openRecord(record);
+      openRecord(record, { mode: "drift" });
     });
     contextResults.append(button);
   });
@@ -245,11 +267,13 @@ function createRelatedButton(record) {
   summary.textContent = recordSummary(record);
 
   button.append(name, summary);
-  button.addEventListener("click", () => openRecord(record));
+  button.addEventListener("click", () => openRecord(record, { mode: "drift" }));
   return button;
 }
 
-function openRecord(record, { track = true } = {}) {
+function openRecord(record, { track = true, mode } = {}) {
+  if (mode) randomModeActive = mode === "random";
+
   if (recordDialog.open && currentRecordId && currentRecordId !== record.id && track) {
     recordTrail.push(currentRecordId);
   } else if (!recordDialog.open && track) {
@@ -258,6 +282,7 @@ function openRecord(record, { track = true } = {}) {
 
   currentRecordId = record.id;
   recordBack.hidden = recordTrail.length === 0;
+  recordRandom.hidden = !randomModeActive;
   recordTitle.textContent = displayName(record);
   recordBody.replaceChildren();
 
@@ -368,7 +393,7 @@ function createIndexEntry(record) {
     control.type = "button";
     control.addEventListener("click", () => {
       indexDialog.close();
-      openRecord(record);
+      openRecord(record, { mode: "index" });
     });
   }
 
@@ -457,6 +482,9 @@ wordStates.forEach((state) => {
 
 document.querySelector("[data-close-context]").addEventListener("click", clearContext);
 document.querySelector("[data-start-drift]").addEventListener("click", beginDrift);
+document.querySelector("[data-random-record]").addEventListener("click", () => {
+  openRandomRecord({ start: true });
+});
 
 document.querySelector("[data-open-index]").addEventListener("click", () => {
   indexDialog.showModal();
@@ -492,6 +520,10 @@ recordBack.addEventListener("click", () => {
   recordBack.hidden = recordTrail.length === 0;
 });
 
+recordRandom.addEventListener("click", () => {
+  openRandomRecord();
+});
+
 indexDialog.addEventListener("click", (event) => {
   if (event.target === indexDialog) indexDialog.close();
 });
@@ -503,7 +535,9 @@ recordDialog.addEventListener("click", (event) => {
 recordDialog.addEventListener("close", () => {
   currentRecordId = null;
   recordTrail = [];
+  randomModeActive = false;
   recordBack.hidden = true;
+  recordRandom.hidden = true;
 });
 
 window.addEventListener("resize", placeWordsFromSeeds);

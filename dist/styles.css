@@ -66,6 +66,7 @@ button:focus-visible {
 .nav-action,
 .index-panel__close,
 .record-panel__back,
+.record-panel__random,
 .record-panel__close,
 .context-entry__close {
   border: 0;
@@ -81,6 +82,7 @@ button:focus-visible {
 .nav-action:hover,
 .index-panel__close:hover,
 .record-panel__back:hover,
+.record-panel__random:hover,
 .record-panel__close:hover,
 .context-entry__close:hover {
   border-color: currentColor;
@@ -387,6 +389,8 @@ button:focus-visible {
 .record-panel__navigation {
   display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 1rem;
 }
 

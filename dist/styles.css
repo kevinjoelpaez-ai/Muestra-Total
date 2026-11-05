@@ -669,7 +669,12 @@ button:focus-visible {
 }
 
 .explore-record .record-panel__media {
+  width: 100%;
+  height: calc(100svh - 8rem);
+  min-height: 18rem;
   max-height: none;
+  object-fit: contain;
+  object-position: center;
 }
 
 .explore-status {
@@ -756,6 +761,11 @@ button:focus-visible {
   .explore-context__title,
   .explore-record__title {
     margin-bottom: 2.5rem;
+  }
+
+  .explore-record .record-panel__media {
+    height: calc(100svh - 10rem);
+    min-height: 15rem;
   }
 
   .explore-context__results {

@@ -458,6 +458,7 @@ button:focus-visible {
   padding-top: 0.8rem;
 }
 
+.record-panel__section h2,
 .record-panel__section h3 {
   margin: 0 0 0.8rem;
   color: var(--muted);
@@ -523,6 +524,166 @@ button:focus-visible {
   outline-offset: 0.35rem;
 }
 
+.explore-page {
+  min-height: 100svh;
+  overflow-y: auto;
+}
+
+.explore-shell {
+  min-height: 100svh;
+  padding: 0 var(--edge) var(--edge);
+}
+
+.explore-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 11, 10, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.explore-home {
+  width: fit-content;
+  color: var(--foreground);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.explore-mode {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  text-transform: lowercase;
+}
+
+.explore-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.explore-action {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.25rem 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.explore-action:hover {
+  border-color: currentColor;
+}
+
+.explore-context,
+.explore-record {
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 10svh, 8rem) 0;
+}
+
+.explore-context__eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.explore-context__title,
+.explore-record__title {
+  margin: 0 0 clamp(2.5rem, 7svh, 5rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  overflow-wrap: anywhere;
+}
+
+.explore-record__title {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.explore-context__results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.explore-context__result {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 7rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1.2rem 1rem 1.2rem 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-context__result:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.explore-context__result:nth-child(even) {
+  padding-left: 1rem;
+}
+
+.explore-context__result span {
+  align-self: end;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.explore-context__result small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.explore-context__result:hover span {
+  transform: translateX(0.35rem);
+}
+
+.explore-context__empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.explore-record .record-panel__body {
+  gap: 1.5rem;
+  padding-top: 0;
+}
+
+.explore-record .record-panel__media {
+  max-height: none;
+}
+
+.explore-status {
+  position: fixed;
+  right: var(--edge);
+  bottom: var(--edge);
+  z-index: 15;
+  max-width: min(24rem, calc(100vw - 2 * var(--edge)));
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-align: right;
+}
+
 @keyframes portrait-drift {
   from {
     transform: translate3d(-50%, -0.5rem, 0) rotate(-0.15deg);
@@ -571,6 +732,48 @@ button:focus-visible {
 
   .record-panel__related {
     grid-template-columns: 1fr;
+  }
+
+  .explore-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .explore-mode {
+    justify-self: end;
+  }
+
+  .explore-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    min-height: 1.5rem;
+  }
+
+  .explore-context,
+  .explore-record {
+    padding-top: 3rem;
+  }
+
+  .explore-context__title,
+  .explore-record__title {
+    margin-bottom: 2.5rem;
+  }
+
+  .explore-context__results {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-context__result:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .explore-context__result:nth-child(even) {
+    padding-left: 0;
+  }
+
+  .explore-status {
+    position: static;
+    padding: 0 0 1rem;
+    text-align: left;
   }
 }
 

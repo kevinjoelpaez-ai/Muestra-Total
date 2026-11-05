@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Recorridos por el catálogo de Muestra Total."
+    />
+    <title>Explorar — Muestra Total</title>
+    <link rel="stylesheet" href="styles.css?v=6" />
+  </head>
+  <body class="explore-page">
+    <main class="explore-shell">
+      <header class="explore-header">
+        <a class="explore-home" href="./">Muestra Total</a>
+
+        <p class="explore-mode" data-mode-title></p>
+
+        <div class="explore-actions">
+          <button class="explore-action" type="button" data-explore-back hidden>
+            Anterior
+          </button>
+          <button class="explore-action" type="button" data-explore-random hidden>
+            Otro encuentro
+          </button>
+        </div>
+      </header>
+
+      <section class="explore-context" data-context-view hidden>
+        <span class="explore-context__eyebrow">Entrada contextual</span>
+        <h1 class="explore-context__title" data-context-title></h1>
+        <div class="explore-context__results" data-context-results></div>
+      </section>
+
+      <article class="explore-record" data-record-view hidden>
+        <h1 class="explore-record__title" data-record-title></h1>
+        <div class="record-panel__body" data-record-body></div>
+      </article>
+
+      <p class="explore-status" data-explore-status aria-live="polite">
+        Cargando catálogo…
+      </p>
+    </main>
+
+    <script src="explorar.js?v=1"></script>
+  </body>
+</html>

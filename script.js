@@ -106,20 +106,7 @@ function clearContext() {
 }
 
 function beginDrift() {
-  clearContext();
-
-  wordStates.forEach((state) => {
-    state.vx = (Math.random() - 0.5) * 44;
-    state.vy = (Math.random() - 0.5) * 34;
-
-    if (Math.abs(state.vx) < 12) state.vx = state.vx < 0 ? -12 : 12;
-    if (Math.abs(state.vy) < 8) state.vy = state.vy < 0 ? -8 : 8;
-  });
-
-  const nextWord = driftWords[Math.floor(Math.random() * driftWords.length)];
-  selectContext(nextWord);
-  nextWord.focus({ preventScroll: true });
-  driftStatus.textContent = `La deriva comienza cerca de “${nextWord.textContent}”.`;
+  window.location.assign("explorar.html?modo=deriva");
 }
 
 function openRandomRecord({ start = false } = {}) {
@@ -267,7 +254,11 @@ function createRelatedButton(record) {
   summary.textContent = recordSummary(record);
 
   button.append(name, summary);
-  button.addEventListener("click", () => openRecord(record, { mode: "drift" }));
+  button.addEventListener("click", () => {
+    window.location.assign(
+      `explorar.html?modo=deriva&registro=${encodeURIComponent(record.id)}`,
+    );
+  });
   return button;
 }
 
@@ -341,15 +332,9 @@ function openRecord(record, { track = true, mode } = {}) {
       button.type = "button";
       button.textContent = word;
       button.addEventListener("click", () => {
-        recordDialog.close();
-        const driftWord = driftWords.find(
-          (candidate) => normalizedWord(candidate.textContent) === normalizedWord(word),
+        window.location.assign(
+          `explorar.html?modo=deriva&palabra=${encodeURIComponent(word)}`,
         );
-
-        if (driftWord) {
-          selectContext(driftWord);
-          driftWord.focus({ preventScroll: true });
-        }
       });
       words.append(button);
     });
@@ -476,14 +461,16 @@ wordStates.forEach((state) => {
   });
 
   state.element.addEventListener("click", () => {
-    selectContext(state.element);
+    window.location.assign(
+      `explorar.html?modo=deriva&palabra=${encodeURIComponent(state.element.textContent.trim())}`,
+    );
   });
 });
 
 document.querySelector("[data-close-context]").addEventListener("click", clearContext);
 document.querySelector("[data-start-drift]").addEventListener("click", beginDrift);
 document.querySelector("[data-random-record]").addEventListener("click", () => {
-  openRandomRecord({ start: true });
+  window.location.assign("explorar.html?modo=aleatorio");
 });
 
 document.querySelector("[data-open-index]").addEventListener("click", () => {

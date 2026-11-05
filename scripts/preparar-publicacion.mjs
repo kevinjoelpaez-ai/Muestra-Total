@@ -14,7 +14,13 @@ if (
   throw new Error("La carpeta de salida no es segura.");
 }
 
-const publicFiles = ["index.html", "styles.css", "script.js"];
+const publicFiles = [
+  "index.html",
+  "explorar.html",
+  "styles.css",
+  "script.js",
+  "explorar.js",
+];
 const publicDirectories = ["contenido", "assets"];
 const publicProjects = [
   {

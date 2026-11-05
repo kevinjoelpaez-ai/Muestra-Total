@@ -8,7 +8,7 @@
       content="Muestra Total: archivo, recorrido, laboratorio y espacio en crecimiento."
     />
     <title>Muestra Total</title>
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <main class="threshold" aria-labelledby="site-title">
@@ -80,7 +80,7 @@
         </button>
       </div>
 
-      <ol class="index-list">
+      <ol class="index-list" data-index-list>
         <li>
           <button type="button" data-index-entry="autorretrato">
             <span>Autorretrato</span>
@@ -95,9 +95,27 @@
         </li>
       </ol>
 
-      <p class="index-panel__note">El índice crecerá junto con el archivo.</p>
+      <p class="index-panel__note" data-index-note>
+        El índice crecerá junto con el archivo.
+      </p>
     </dialog>
 
-    <script src="script.js?v=2"></script>
+    <dialog class="record-panel" data-record-dialog aria-labelledby="record-title">
+      <div class="record-panel__header">
+        <p id="record-title" class="record-panel__title" data-record-title></p>
+        <button
+          class="record-panel__close"
+          type="button"
+          data-close-record
+          aria-label="Cerrar registro"
+        >
+          Cerrar
+        </button>
+      </div>
+
+      <div class="record-panel__body" data-record-body></div>
+    </dialog>
+
+    <script src="script.js?v=3"></script>
   </body>
 </html>

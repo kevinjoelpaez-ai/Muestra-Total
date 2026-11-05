@@ -1,7 +1,9 @@
 [
   {
     "id": "mt-0001",
+    "titulo": "Autorretrato",
     "archivo": "contenido/media/2023/autorretrato-recorte.png",
+    "formato": "imagen",
     "fecha": "2023",
     "palabras": [
       "2023",
@@ -17,13 +19,510 @@
   },
   {
     "id": "mt-0002",
+    "titulo": "Vuelta por el universo",
     "archivo": "proyectos/vuelta-por-el-universo/",
+    "formato": "experiencia",
     "palabras": [
       "pintura",
       "espacio",
       "recorrido",
       "interacción",
       "archivo"
+    ]
+  },
+  {
+    "id": "vpu-pieza-01",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (1).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-02",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (2).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-03",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (3).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-04",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (4).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-05",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (5).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-06",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (6).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-07",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (7).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-08",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (8).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-09",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (9).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-10",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (10).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-11",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (11).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-12",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (12).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-13",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (13).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-14",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (14).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-15",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (15).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-16",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (16).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-pieza-17",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (17).png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-01",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/tacho ojo de pez.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-02",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/arbol arcoiris.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-03",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/arbol caido.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-04",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/bancos patio.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-05",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/cielito.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-06",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/pasillo banco verde.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-07",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/puerta abierta.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-08",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/Rama caida.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-09",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/salon vacio 2.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-facultad-10",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/facultad/salon vacio.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-01",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/CHARLY.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-02",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/clarita.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-03",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/luna.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-04",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/pintura.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-05",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/RIO.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-06",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/VIENTO.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-07",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/AIR FRIER.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-rio-08",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/rio/CERVEZA.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-01",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/1.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-02",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/2.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-03",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/3.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-04",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/4.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-05",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/5.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-06",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/6.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-07",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/7.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-08",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/8.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-09",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/9.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
+    "id": "vpu-feria-10",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/feria/10.png",
+    "formato": "imagen",
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
     ]
   }
 ]

@@ -4,10 +4,16 @@ const contextEntry = document.querySelector("[data-context-entry]");
 const contextWord = document.querySelector("[data-context-word]");
 const driftStatus = document.querySelector("[data-drift-status]");
 const indexDialog = document.querySelector("[data-index-dialog]");
+const indexList = document.querySelector("[data-index-list]");
+const indexNote = document.querySelector("[data-index-note]");
+const recordDialog = document.querySelector("[data-record-dialog]");
+const recordTitle = document.querySelector("[data-record-title]");
+const recordBody = document.querySelector("[data-record-body]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let lastFrame = performance.now();
 let animationFrame;
+let catalogById = new Map();
 
 const wordStates = driftWords.map((element, index) => ({
   element,
@@ -106,6 +112,149 @@ function beginDrift() {
   driftStatus.textContent = `La deriva comienza cerca de “${nextWord.textContent}”.`;
 }
 
+function fileNameFromPath(filePath) {
+  const parts = filePath.split("/");
+  return decodeURIComponent(parts.at(-1) || filePath).replace(/\.[^.]+$/, "");
+}
+
+function displayName(record) {
+  return record.titulo || fileNameFromPath(record.archivo);
+}
+
+function parentRelation(record) {
+  return record.relaciones?.find((relation) => relation.tipo === "parte_de");
+}
+
+function groupName(record) {
+  if (record.formato === "experiencia") return "Experiencias";
+
+  const relation = parentRelation(record);
+  const parent = relation ? catalogById.get(relation.destino) : null;
+
+  if (parent) return `Materiales de ${displayName(parent)}`;
+  return "Archivo";
+}
+
+function recordSummary(record) {
+  const parts = [record.formato || "registro"];
+  const relation = parentRelation(record);
+  const parent = relation ? catalogById.get(relation.destino) : null;
+
+  if (record.fecha) parts.push(record.fecha);
+  if (parent) parts.push(`parte de ${displayName(parent)}`);
+
+  return parts.join(" · ");
+}
+
+function openRecord(record) {
+  recordTitle.textContent = displayName(record);
+  recordBody.replaceChildren();
+
+  if (record.formato === "imagen") {
+    const image = document.createElement("img");
+    image.className = "record-panel__media";
+    image.src = record.archivo;
+    image.alt = record.titulo
+      ? record.titulo
+      : `Registro visual: ${displayName(record)}`;
+    image.decoding = "async";
+    recordBody.append(image);
+  }
+
+  const information = document.createElement("div");
+  information.className = "record-panel__information";
+
+  const technicalName = document.createElement("span");
+  technicalName.className = "record-panel__filename";
+  technicalName.textContent = fileNameFromPath(record.archivo);
+  information.append(technicalName);
+
+  const relation = parentRelation(record);
+  const parent = relation ? catalogById.get(relation.destino) : null;
+
+  if (parent) {
+    const parentLink = document.createElement("a");
+    parentLink.className = "record-panel__parent";
+    parentLink.href = parent.archivo;
+    parentLink.textContent = `Entrar en ${displayName(parent)}`;
+    information.append(parentLink);
+  }
+
+  recordBody.append(information);
+  recordDialog.showModal();
+}
+
+function createIndexEntry(record) {
+  const item = document.createElement("li");
+  const control = document.createElement(
+    record.formato === "experiencia" ? "a" : "button",
+  );
+
+  if (control instanceof HTMLAnchorElement) {
+    control.href = record.archivo;
+    control.className = "index-link";
+  } else {
+    control.type = "button";
+    control.addEventListener("click", () => {
+      indexDialog.close();
+      openRecord(record);
+    });
+  }
+
+  const name = document.createElement("span");
+  name.textContent = displayName(record);
+
+  const summary = document.createElement("small");
+  summary.textContent = recordSummary(record);
+
+  control.append(name, summary);
+  item.append(control);
+  return item;
+}
+
+function renderIndex(records) {
+  catalogById = new Map(records.map((record) => [record.id, record]));
+  const groups = new Map();
+
+  records.forEach((record) => {
+    const name = groupName(record);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(record);
+  });
+
+  indexList.replaceChildren();
+
+  groups.forEach((groupRecords, name) => {
+    const headingItem = document.createElement("li");
+    headingItem.className = "index-list__group";
+
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    headingItem.append(heading);
+    indexList.append(headingItem);
+
+    groupRecords.forEach((record) => {
+      indexList.append(createIndexEntry(record));
+    });
+  });
+
+  indexNote.textContent = `${records.length} registros disponibles.`;
+}
+
+async function loadCatalog() {
+  try {
+    const response = await fetch("contenido/materiales.json");
+    if (!response.ok) throw new Error(`Catálogo no disponible: ${response.status}`);
+
+    const records = await response.json();
+    if (!Array.isArray(records)) throw new Error("El catálogo no contiene una lista.");
+
+    renderIndex(records);
+  } catch {
+    indexNote.textContent = "No se pudo cargar el catálogo completo.";
+  }
+}
+
 wordStates.forEach((state) => {
   state.element.setAttribute("aria-pressed", "false");
 
@@ -146,20 +295,30 @@ document.querySelector("[data-close-index]").addEventListener("click", () => {
   indexDialog.close();
 });
 
-document.querySelector("[data-index-entry]").addEventListener("click", (event) => {
-  indexDialog.close();
-  const matchingWord = driftWords.find(
-    (word) => word.textContent.trim() === event.currentTarget.dataset.indexEntry,
-  );
+document.querySelectorAll("[data-index-entry]").forEach((entry) => {
+  entry.addEventListener("click", (event) => {
+    indexDialog.close();
+    const matchingWord = driftWords.find(
+      (word) => word.textContent.trim() === event.currentTarget.dataset.indexEntry,
+    );
 
-  if (matchingWord) {
-    selectContext(matchingWord);
-    matchingWord.focus({ preventScroll: true });
-  }
+    if (matchingWord) {
+      selectContext(matchingWord);
+      matchingWord.focus({ preventScroll: true });
+    }
+  });
+});
+
+document.querySelector("[data-close-record]").addEventListener("click", () => {
+  recordDialog.close();
 });
 
 indexDialog.addEventListener("click", (event) => {
   if (event.target === indexDialog) indexDialog.close();
+});
+
+recordDialog.addEventListener("click", (event) => {
+  if (event.target === recordDialog) recordDialog.close();
 });
 
 window.addEventListener("resize", placeWordsFromSeeds);
@@ -167,3 +326,4 @@ prefersReducedMotion.addEventListener("change", updateMotionPreference);
 
 placeWordsFromSeeds();
 updateMotionPreference();
+loadCatalog();

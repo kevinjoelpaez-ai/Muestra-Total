@@ -8,7 +8,7 @@
       content="Muestra Total: archivo, recorrido, laboratorio y espacio en crecimiento."
     />
     <title>Muestra Total</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <main class="threshold" aria-labelledby="site-title">
@@ -55,7 +55,6 @@
           type="button"
           data-x="39"
           data-y="8"
-          data-project-url="proyectos/vuelta-por-el-universo/"
         >
           pintura
         </button>
@@ -64,6 +63,7 @@
       <aside class="context-entry" data-context-entry aria-live="polite" hidden>
         <span class="context-entry__eyebrow">Entrada contextual</span>
         <strong class="context-entry__word" data-context-word></strong>
+        <div class="context-entry__results" data-context-results></div>
         <button class="context-entry__close" type="button" data-close-context>
           Volver a la portada
         </button>
@@ -103,19 +103,24 @@
     <dialog class="record-panel" data-record-dialog aria-labelledby="record-title">
       <div class="record-panel__header">
         <p id="record-title" class="record-panel__title" data-record-title></p>
-        <button
-          class="record-panel__close"
-          type="button"
-          data-close-record
-          aria-label="Cerrar registro"
-        >
-          Cerrar
-        </button>
+        <div class="record-panel__navigation">
+          <button class="record-panel__back" type="button" data-record-back hidden>
+            Anterior
+          </button>
+          <button
+            class="record-panel__close"
+            type="button"
+            data-close-record
+            aria-label="Cerrar registro"
+          >
+            Cerrar
+          </button>
+        </div>
       </div>
 
       <div class="record-panel__body" data-record-body></div>
     </dialog>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>

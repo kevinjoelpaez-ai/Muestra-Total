@@ -65,6 +65,7 @@ button:focus-visible {
 
 .nav-action,
 .index-panel__close,
+.record-panel__back,
 .record-panel__close,
 .context-entry__close {
   border: 0;
@@ -79,6 +80,7 @@ button:focus-visible {
 
 .nav-action:hover,
 .index-panel__close:hover,
+.record-panel__back:hover,
 .record-panel__close:hover,
 .context-entry__close:hover {
   border-color: currentColor;
@@ -182,7 +184,9 @@ button:focus-visible {
   bottom: var(--edge);
   z-index: 22;
   display: grid;
-  min-width: min(20rem, calc(100vw - (2 * var(--edge))));
+  width: min(24rem, calc(100vw - (2 * var(--edge))));
+  max-height: calc(100svh - (2 * var(--edge)));
+  overflow-y: auto;
   border-top: 1px solid var(--foreground);
   padding-top: 0.7rem;
   background: rgba(11, 11, 10, 0.82);
@@ -205,6 +209,46 @@ button:focus-visible {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.8rem, 3vw, 3rem);
   font-weight: 400;
+}
+
+.context-entry__results {
+  display: grid;
+  max-height: 14rem;
+  margin-bottom: 0.8rem;
+  overflow-y: auto;
+}
+
+.context-entry__result {
+  display: grid;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-entry__result span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+
+.context-entry__result small,
+.context-entry__empty {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.context-entry__result:hover span {
+  padding-left: 0.25rem;
+}
+
+.context-entry__result span {
+  transition: padding 180ms ease;
+}
+
+.context-entry__empty {
+  margin: 0 0 0.8rem;
 }
 
 .context-entry__close {
@@ -340,6 +384,12 @@ button:focus-visible {
   padding-bottom: 0.8rem;
 }
 
+.record-panel__navigation {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
 .record-panel__title {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -357,6 +407,22 @@ button:focus-visible {
   width: 100%;
   max-height: 70svh;
   object-fit: contain;
+}
+
+.record-panel__experience {
+  display: block;
+  border: 1px solid var(--foreground);
+  padding: clamp(2rem, 7vw, 5rem) 1rem;
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  text-decoration: none;
+}
+
+.record-panel__experience:hover {
+  background: var(--foreground);
+  color: var(--background);
 }
 
 .record-panel__information {
@@ -381,6 +447,70 @@ button:focus-visible {
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-decoration: none;
+}
+
+.record-panel__section {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+}
+
+.record-panel__section h3 {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.record-panel__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.record-panel__words button {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.55rem;
+  background: transparent;
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.record-panel__words button:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.record-panel__related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.record-panel__related-entry {
+  display: grid;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.6rem 0.7rem 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.record-panel__related-entry span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+
+.record-panel__related-entry small {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
+.record-panel__related-entry:hover span {
+  padding-left: 0.25rem;
 }
 
 .index-link:focus-visible,
@@ -433,6 +563,10 @@ button:focus-visible {
   .record-panel__information {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .record-panel__related {
+    grid-template-columns: 1fr;
   }
 }
 

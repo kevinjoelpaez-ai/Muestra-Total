@@ -2,6 +2,7 @@ const driftField = document.querySelector(".drift-field");
 const driftWords = [...document.querySelectorAll(".drift-word")];
 const contextEntry = document.querySelector("[data-context-entry]");
 const contextWord = document.querySelector("[data-context-word]");
+const contextResults = document.querySelector("[data-context-results]");
 const driftStatus = document.querySelector("[data-drift-status]");
 const indexDialog = document.querySelector("[data-index-dialog]");
 const indexList = document.querySelector("[data-index-list]");
@@ -9,11 +10,15 @@ const indexNote = document.querySelector("[data-index-note]");
 const recordDialog = document.querySelector("[data-record-dialog]");
 const recordTitle = document.querySelector("[data-record-title]");
 const recordBody = document.querySelector("[data-record-body]");
+const recordBack = document.querySelector("[data-record-back]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let lastFrame = performance.now();
 let animationFrame;
+let catalogRecords = [];
 let catalogById = new Map();
+let recordTrail = [];
+let currentRecordId = null;
 
 const wordStates = driftWords.map((element, index) => ({
   element,
@@ -86,12 +91,14 @@ function selectContext(word) {
   });
 
   contextWord.textContent = word.textContent;
+  renderContextResults(word.textContent);
   contextEntry.hidden = false;
   driftStatus.textContent = `Exploración contextual iniciada desde “${word.textContent}”.`;
 }
 
 function clearContext() {
   driftWords.forEach((element) => element.setAttribute("aria-pressed", "false"));
+  contextResults.replaceChildren();
   contextEntry.hidden = true;
   driftStatus.textContent = "";
 }
@@ -108,6 +115,7 @@ function beginDrift() {
   });
 
   const nextWord = driftWords[Math.floor(Math.random() * driftWords.length)];
+  selectContext(nextWord);
   nextWord.focus({ preventScroll: true });
   driftStatus.textContent = `La deriva comienza cerca de “${nextWord.textContent}”.`;
 }
@@ -119,6 +127,56 @@ function fileNameFromPath(filePath) {
 
 function displayName(record) {
   return record.titulo || fileNameFromPath(record.archivo);
+}
+
+function normalizedWord(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function recordsForWord(word) {
+  const normalized = normalizedWord(word);
+
+  return catalogRecords.filter((record) =>
+    record.palabras?.some((candidate) => normalizedWord(candidate) === normalized),
+  );
+}
+
+function renderContextResults(word) {
+  contextResults.replaceChildren();
+  const records = recordsForWord(word);
+
+  if (!records.length) {
+    const empty = document.createElement("p");
+    empty.className = "context-entry__empty";
+    empty.textContent = catalogRecords.length
+      ? "No hay registros vinculados todavía."
+      : "Cargando catálogo…";
+    contextResults.append(empty);
+    return;
+  }
+
+  records.forEach((record) => {
+    const button = document.createElement("button");
+    button.className = "context-entry__result";
+    button.type = "button";
+
+    const name = document.createElement("span");
+    name.textContent = displayName(record);
+
+    const summary = document.createElement("small");
+    summary.textContent = recordSummary(record);
+
+    button.append(name, summary);
+    button.addEventListener("click", () => {
+      clearContext();
+      openRecord(record);
+    });
+    contextResults.append(button);
+  });
 }
 
 function parentRelation(record) {
@@ -146,9 +204,70 @@ function recordSummary(record) {
   return parts.join(" · ");
 }
 
-function openRecord(record) {
+function relatedRecords(record) {
+  const relatedIds = new Set();
+
+  record.relaciones?.forEach((relation) => {
+    if (catalogById.has(relation.destino)) relatedIds.add(relation.destino);
+  });
+
+  const recordWords = new Set((record.palabras || []).map(normalizedWord));
+
+  catalogRecords.forEach((candidate) => {
+    if (candidate.id === record.id) return;
+
+    if (candidate.relaciones?.some((relation) => relation.destino === record.id)) {
+      relatedIds.add(candidate.id);
+    }
+
+    if (
+      recordWords.size &&
+      candidate.palabras?.some((word) => recordWords.has(normalizedWord(word)))
+    ) {
+      relatedIds.add(candidate.id);
+    }
+  });
+
+  return [...relatedIds]
+    .map((id) => catalogById.get(id))
+    .filter(Boolean);
+}
+
+function createRelatedButton(record) {
+  const button = document.createElement("button");
+  button.className = "record-panel__related-entry";
+  button.type = "button";
+
+  const name = document.createElement("span");
+  name.textContent = displayName(record);
+
+  const summary = document.createElement("small");
+  summary.textContent = recordSummary(record);
+
+  button.append(name, summary);
+  button.addEventListener("click", () => openRecord(record));
+  return button;
+}
+
+function openRecord(record, { track = true } = {}) {
+  if (recordDialog.open && currentRecordId && currentRecordId !== record.id && track) {
+    recordTrail.push(currentRecordId);
+  } else if (!recordDialog.open && track) {
+    recordTrail = [];
+  }
+
+  currentRecordId = record.id;
+  recordBack.hidden = recordTrail.length === 0;
   recordTitle.textContent = displayName(record);
   recordBody.replaceChildren();
+
+  if (record.formato === "experiencia") {
+    const experienceLink = document.createElement("a");
+    experienceLink.className = "record-panel__experience";
+    experienceLink.href = record.archivo;
+    experienceLink.textContent = `Entrar en ${displayName(record)}`;
+    recordBody.append(experienceLink);
+  }
 
   if (record.formato === "imagen") {
     const image = document.createElement("img");
@@ -181,7 +300,59 @@ function openRecord(record) {
   }
 
   recordBody.append(information);
-  recordDialog.showModal();
+
+  if (record.palabras?.length) {
+    const wordsSection = document.createElement("section");
+    wordsSection.className = "record-panel__section";
+
+    const wordsTitle = document.createElement("h3");
+    wordsTitle.textContent = "Continuar por palabras";
+
+    const words = document.createElement("div");
+    words.className = "record-panel__words";
+
+    record.palabras.forEach((word) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = word;
+      button.addEventListener("click", () => {
+        recordDialog.close();
+        const driftWord = driftWords.find(
+          (candidate) => normalizedWord(candidate.textContent) === normalizedWord(word),
+        );
+
+        if (driftWord) {
+          selectContext(driftWord);
+          driftWord.focus({ preventScroll: true });
+        }
+      });
+      words.append(button);
+    });
+
+    wordsSection.append(wordsTitle, words);
+    recordBody.append(wordsSection);
+  }
+
+  const related = relatedRecords(record);
+
+  if (related.length) {
+    const relatedSection = document.createElement("section");
+    relatedSection.className = "record-panel__section";
+
+    const relatedTitle = document.createElement("h3");
+    relatedTitle.textContent = "Registros relacionados";
+
+    const relatedList = document.createElement("div");
+    relatedList.className = "record-panel__related";
+    related.forEach((relatedRecord) => {
+      relatedList.append(createRelatedButton(relatedRecord));
+    });
+
+    relatedSection.append(relatedTitle, relatedList);
+    recordBody.append(relatedSection);
+  }
+
+  if (!recordDialog.open) recordDialog.showModal();
 }
 
 function createIndexEntry(record) {
@@ -213,6 +384,7 @@ function createIndexEntry(record) {
 }
 
 function renderIndex(records) {
+  catalogRecords = records;
   catalogById = new Map(records.map((record) => [record.id, record]));
   const groups = new Map();
 
@@ -239,6 +411,10 @@ function renderIndex(records) {
   });
 
   indexNote.textContent = `${records.length} registros disponibles.`;
+
+  if (!contextEntry.hidden && contextWord.textContent) {
+    renderContextResults(contextWord.textContent);
+  }
 }
 
 async function loadCatalog() {
@@ -275,11 +451,6 @@ wordStates.forEach((state) => {
   });
 
   state.element.addEventListener("click", () => {
-    if (state.element.dataset.projectUrl) {
-      window.location.assign(state.element.dataset.projectUrl);
-      return;
-    }
-
     selectContext(state.element);
   });
 });
@@ -313,12 +484,26 @@ document.querySelector("[data-close-record]").addEventListener("click", () => {
   recordDialog.close();
 });
 
+recordBack.addEventListener("click", () => {
+  const previousId = recordTrail.pop();
+  const previousRecord = previousId ? catalogById.get(previousId) : null;
+
+  if (previousRecord) openRecord(previousRecord, { track: false });
+  recordBack.hidden = recordTrail.length === 0;
+});
+
 indexDialog.addEventListener("click", (event) => {
   if (event.target === indexDialog) indexDialog.close();
 });
 
 recordDialog.addEventListener("click", (event) => {
   if (event.target === recordDialog) recordDialog.close();
+});
+
+recordDialog.addEventListener("close", () => {
+  currentRecordId = null;
+  recordTrail = [];
+  recordBack.hidden = true;
 });
 
 window.addEventListener("resize", placeWordsFromSeeds);

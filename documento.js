@@ -171,6 +171,50 @@ function createLoadingPage() {
   return loading;
 }
 
+function createTurningSheet(direction) {
+  const currentPage = readerStage.querySelector(
+    ".reader-page__image, .reader-page__canvas",
+  );
+  if (!currentPage) return null;
+
+  const bounds = currentPage.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return null;
+
+  const sheet = document.createElement("div");
+  sheet.className = `reader-page__turning-sheet reader-page__turning-sheet--${direction}`;
+  sheet.style.width = `${bounds.width}px`;
+  sheet.style.height = `${bounds.height}px`;
+  sheet.setAttribute("aria-hidden", "true");
+
+  const front = document.createElement("div");
+  front.className = "reader-page__turning-front";
+  const snapshot = currentPage.cloneNode(false);
+  snapshot.className = "reader-page__turning-media";
+  snapshot.style.width = "100%";
+  snapshot.style.height = "100%";
+
+  if (currentPage instanceof HTMLCanvasElement) {
+    snapshot.width = currentPage.width;
+    snapshot.height = currentPage.height;
+    const context = snapshot.getContext("2d");
+    if (!context) throw new Error("No se pudo preparar la animación de página.");
+    context.drawImage(currentPage, 0, 0);
+  } else {
+    snapshot.alt = "";
+  }
+
+  front.append(snapshot);
+  sheet.append(front);
+  return sheet;
+}
+
+function animatePageTurn(sheet) {
+  if (!sheet) return;
+  readerStage.append(sheet);
+  sheet.addEventListener("animationend", () => sheet.remove(), { once: true });
+  requestAnimationFrame(() => sheet.classList.add("is-turning"));
+}
+
 async function renderPdfPage(pageDescriptor, sequence) {
   const page = await pdfDocument.getPage(pageDescriptor.pdfPageNumber);
   if (sequence !== renderSequence) return;
@@ -227,8 +271,11 @@ async function renderImagePage(pageDescriptor, sequence) {
   readerStage.replaceChildren(image);
 }
 
-async function renderReaderPage() {
+async function renderReaderPage(turnDirection = null) {
   if (!pages.length || currentMode !== "hojear") return;
+  const turningSheet = turnDirection
+    ? createTurningSheet(turnDirection)
+    : null;
   const sequence = ++renderSequence;
   readerStage.replaceChildren(createLoadingPage());
   updateReaderControls();
@@ -241,6 +288,7 @@ async function renderReaderPage() {
     } else {
       await renderImagePage(pageDescriptor, sequence);
     }
+    if (sequence === renderSequence) animatePageTurn(turningSheet);
   } catch {
     if (sequence !== renderSequence) return;
     const error = document.createElement("p");
@@ -253,9 +301,15 @@ async function renderReaderPage() {
 function goToPage(index) {
   const nextIndex = Math.min(pages.length - 1, Math.max(0, index));
   if (nextIndex === currentPageIndex) return;
+  const turnDirection =
+    Math.abs(nextIndex - currentPageIndex) === 1
+      ? nextIndex > currentPageIndex
+        ? "next"
+        : "previous"
+      : null;
   currentPageIndex = nextIndex;
   readerViewport.scrollTo({ top: 0, left: 0 });
-  renderReaderPage();
+  renderReaderPage(turnDirection);
 }
 
 function setZoom(nextZoom) {

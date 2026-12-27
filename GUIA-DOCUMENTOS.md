@@ -4,6 +4,18 @@ El catálogo `contenido/materiales.json` es la única fuente de información. Pa
 incorporar un documento no hay que modificar `documento.js` ni crear una segunda
 lista.
 
+## Visor Libro 3D
+
+Los registros con `"visualizacion": { "hojear": true }` se abren como un libro:
+los botones, las flechas del teclado y los gestos táctiles pasan las páginas con
+un efecto 3D. El visor admite PDFs y series de imágenes; en una serie, el orden
+de `paginas` es el orden del libro.
+
+Muestra Total se publica como un sitio estático en GitHub Pages. No hay un
+formulario web que guarde archivos nuevos: agregá los PDFs o imágenes al
+repositorio, registralos en `contenido/materiales.json` y subí los cambios para
+publicarlos.
+
 ## PDF
 
 1. Guardá el archivo dentro del proyecto, por ejemplo en

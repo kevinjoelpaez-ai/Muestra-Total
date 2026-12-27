@@ -885,12 +885,15 @@ button:focus-visible {
 }
 
 .reader-page {
+  position: relative;
   display: grid;
   width: 100%;
   min-width: max-content;
   min-height: 100%;
   padding: 1rem;
+  perspective: 1400px;
   place-items: center;
+  transform-style: preserve-3d;
 }
 
 .reader-page__image,
@@ -899,6 +902,89 @@ button:focus-visible {
   max-width: none;
   max-height: none;
   box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.38);
+}
+
+.reader-page__turning-sheet {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateY(0deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.reader-page__turning-sheet--next {
+  transform-origin: left center;
+}
+
+.reader-page__turning-sheet--previous {
+  transform-origin: right center;
+}
+
+.reader-page__turning-front,
+.reader-page__turning-sheet::after {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.reader-page__turning-front {
+  overflow: hidden;
+}
+
+.reader-page__turning-media {
+  display: block;
+  object-fit: contain;
+  box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.38);
+}
+
+.reader-page__turning-sheet::after {
+  content: "";
+  transform: rotateY(180deg);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(90deg, #d9d5cc, #f8f6f0 18%, #eeeae1);
+}
+
+.reader-page__turning-sheet--next.is-turning {
+  animation: book-page-turn-next 620ms cubic-bezier(0.35, 0, 0.2, 1) forwards;
+}
+
+.reader-page__turning-sheet--previous.is-turning {
+  animation: book-page-turn-previous 620ms cubic-bezier(0.35, 0, 0.2, 1) forwards;
+}
+
+@keyframes book-page-turn-next {
+  0% {
+    transform: translate(-50%, -50%) rotateY(0deg);
+    filter: brightness(1);
+  }
+
+  48% {
+    filter: brightness(0.72);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotateY(-180deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes book-page-turn-previous {
+  0% {
+    transform: translate(-50%, -50%) rotateY(0deg);
+    filter: brightness(1);
+  }
+
+  48% {
+    filter: brightness(0.72);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotateY(180deg);
+    filter: brightness(1);
+  }
 }
 
 .reader-page__loading {
@@ -1280,5 +1366,9 @@ button:focus-visible {
 
   .drift-word {
     transition: none;
+  }
+
+  .reader-page__turning-sheet.is-turning {
+    animation-duration: 1ms !important;
   }
 }

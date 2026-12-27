@@ -728,6 +728,7 @@ button:focus-visible {
 .document-header__back,
 .document-modes button,
 .reader-toolbar button,
+.book3d-toolbar button,
 .layers-panel__heading button,
 .layers-library__entry button,
 .layers-stack__entry button,
@@ -751,6 +752,7 @@ button:focus-visible {
 .document-modes button.is-active,
 .reader-toolbar button:hover,
 .reader-toolbar button.is-active,
+.book3d-toolbar button:hover,
 .layers-panel__heading button:hover,
 .layers-library__entry button:hover:not(:disabled),
 .layer-controls button:hover {
@@ -796,6 +798,15 @@ button:focus-visible {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
+.document-book3d {
+  height: calc(100svh - 4.5rem);
+}
+
+.document-book3d:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
 .reader-toolbar {
   display: flex;
   align-items: center;
@@ -804,6 +815,65 @@ button:focus-visible {
   min-height: 3rem;
   border-bottom: 1px solid var(--line);
   padding: 0.35rem var(--edge);
+}
+
+.book3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem var(--edge);
+}
+
+.book3d-toolbar button:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.book3d-toolbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.book3d-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(160, 145, 116, 0.1), transparent 68%),
+    #080807;
+}
+
+.book3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.book3d-stage canvas:active {
+  cursor: grabbing;
+}
+
+.book3d-error {
+  position: absolute;
+  inset: 1rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.book3d-error[hidden] {
+  display: none;
 }
 
 .reader-toolbar button:disabled {
@@ -885,15 +955,12 @@ button:focus-visible {
 }
 
 .reader-page {
-  position: relative;
   display: grid;
   width: 100%;
   min-width: max-content;
   min-height: 100%;
   padding: 1rem;
-  perspective: 1400px;
   place-items: center;
-  transform-style: preserve-3d;
 }
 
 .reader-page__image,
@@ -902,89 +969,6 @@ button:focus-visible {
   max-width: none;
   max-height: none;
   box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.38);
-}
-
-.reader-page__turning-sheet {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotateY(0deg);
-  transform-style: preserve-3d;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.reader-page__turning-sheet--next {
-  transform-origin: left center;
-}
-
-.reader-page__turning-sheet--previous {
-  transform-origin: right center;
-}
-
-.reader-page__turning-front,
-.reader-page__turning-sheet::after {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-}
-
-.reader-page__turning-front {
-  overflow: hidden;
-}
-
-.reader-page__turning-media {
-  display: block;
-  object-fit: contain;
-  box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.38);
-}
-
-.reader-page__turning-sheet::after {
-  content: "";
-  transform: rotateY(180deg);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: linear-gradient(90deg, #d9d5cc, #f8f6f0 18%, #eeeae1);
-}
-
-.reader-page__turning-sheet--next.is-turning {
-  animation: book-page-turn-next 620ms cubic-bezier(0.35, 0, 0.2, 1) forwards;
-}
-
-.reader-page__turning-sheet--previous.is-turning {
-  animation: book-page-turn-previous 620ms cubic-bezier(0.35, 0, 0.2, 1) forwards;
-}
-
-@keyframes book-page-turn-next {
-  0% {
-    transform: translate(-50%, -50%) rotateY(0deg);
-    filter: brightness(1);
-  }
-
-  48% {
-    filter: brightness(0.72);
-  }
-
-  100% {
-    transform: translate(-50%, -50%) rotateY(-180deg);
-    filter: brightness(1);
-  }
-}
-
-@keyframes book-page-turn-previous {
-  0% {
-    transform: translate(-50%, -50%) rotateY(0deg);
-    filter: brightness(1);
-  }
-
-  48% {
-    filter: brightness(0.72);
-  }
-
-  100% {
-    transform: translate(-50%, -50%) rotateY(180deg);
-    filter: brightness(1);
-  }
 }
 
 .reader-page__loading {
@@ -1306,6 +1290,10 @@ button:focus-visible {
     height: calc(100svh - 6.5rem);
   }
 
+  .document-book3d {
+    height: calc(100svh - 6.5rem);
+  }
+
   .reader-toolbar {
     justify-content: flex-start;
     gap: 0.75rem;
@@ -1314,6 +1302,21 @@ button:focus-visible {
 
   .reader-toolbar > * {
     flex-shrink: 0;
+  }
+
+  .book3d-toolbar {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    overflow-x: auto;
+  }
+
+  .book3d-toolbar > * {
+    flex-shrink: 0;
+  }
+
+  .book3d-toolbar p {
+    max-width: 9rem;
+    font-size: 0.64rem;
   }
 
   .reader-thumbnails {
@@ -1368,7 +1371,4 @@ button:focus-visible {
     transition: none;
   }
 
-  .reader-page__turning-sheet.is-turning {
-    animation-duration: 1ms !important;
-  }
 }

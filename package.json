@@ -6,6 +6,7 @@
     "build": "node scripts/preparar-publicacion.mjs"
   },
   "dependencies": {
-    "pdfjs-dist": "6.5.438"
+    "pdfjs-dist": "6.5.438",
+    "three": "0.188.0"
   }
 }

@@ -22,6 +22,7 @@ const publicFiles = [
   "script.js",
   "explorar.js",
   "documento.js",
+  "libro-3d.js",
 ];
 const publicDirectories = ["contenido", "assets"];
 const publicProjects = [
@@ -78,5 +79,30 @@ for (const directory of ["cmaps", "standard_fonts", "wasm", "iccs"]) {
     recursive: true,
   });
 }
+
+const threeSource = path.join(projectDirectory, "node_modules", "three");
+const threeDestination = path.join(outputDirectory, "vendor", "three");
+
+if (!existsSync(threeSource)) {
+  throw new Error("Falta Three.js. Ejecutá npm install antes de preparar la publicación.");
+}
+
+await mkdir(threeDestination, { recursive: true });
+await cp(
+  path.join(threeSource, "build", "three.module.js"),
+  path.join(threeDestination, "three.module.js"),
+);
+await cp(
+  path.join(threeSource, "build", "three.core.js"),
+  path.join(threeDestination, "three.core.js"),
+);
+await cp(
+  path.join(threeSource, "examples", "jsm", "controls", "OrbitControls.js"),
+  path.join(threeDestination, "OrbitControls.js"),
+);
+await cp(
+  path.join(threeSource, "LICENSE"),
+  path.join(threeDestination, "LICENSE"),
+);
 
 console.log("Publicación preparada en dist/");

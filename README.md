@@ -8,7 +8,8 @@ y los archivos se guardan dentro del proyecto.
 
 - `index.html`: portada.
 - `explorar.html` y `explorar.js`: recorridos por el catálogo.
-- `documento.html` y `documento.js`: visor de libros 3D y composición de documentos.
+- `documento.html` y `documento.js`: lectura y composición de documentos; el modo
+  Libro 3D se activa solo para PDFs marcados en el catálogo.
 - `contenido/materiales.json`: datos de cada material y sus rutas.
 - `contenido/` y `assets/`: archivos que se publican.
 - `Vuelta por el universo/`: proyecto interactivo incluido en el sitio.

@@ -14,6 +14,13 @@ const zoomInButton = document.querySelector("[data-reader-zoom-in]");
 const thumbnailsButton = document.querySelector("[data-reader-thumbnails]");
 const thumbnailsPanel = document.querySelector("[data-reader-thumbnails-panel]");
 const layersView = document.querySelector("[data-layers]");
+const book3dView = document.querySelector("[data-book3d]");
+const book3dCanvas = document.querySelector("[data-book3d-canvas]");
+const book3dError = document.querySelector("[data-book3d-error]");
+const book3dPage = document.querySelector("[data-book3d-page]");
+const book3dPrevious = document.querySelector("[data-book3d-previous]");
+const book3dNext = document.querySelector("[data-book3d-next]");
+const book3dReset = document.querySelector("[data-book3d-reset]");
 const layersLibrary = document.querySelector("[data-layers-library]");
 const layersWorkspace = document.querySelector("[data-layers-workspace]");
 const layersHint = document.querySelector("[data-layers-hint]");
@@ -40,6 +47,8 @@ let renderSequence = 0;
 let currentPageIndex = 0;
 let zoom = 1;
 let currentMode = null;
+let book3dViewer = null;
+let book3dInitialization = null;
 let thumbnailsCreated = false;
 let layerCounter = 0;
 let layers = [];
@@ -65,6 +74,7 @@ function enabledModes(item) {
   return [
     item.visualizacion?.hojear && "hojear",
     item.visualizacion?.superponer && "superponer",
+    isPdfRecord(item) && item.visualizacion?.libro3d && "libro3d",
   ].filter(Boolean);
 }
 
@@ -171,50 +181,6 @@ function createLoadingPage() {
   return loading;
 }
 
-function createTurningSheet(direction) {
-  const currentPage = readerStage.querySelector(
-    ".reader-page__image, .reader-page__canvas",
-  );
-  if (!currentPage) return null;
-
-  const bounds = currentPage.getBoundingClientRect();
-  if (!bounds.width || !bounds.height) return null;
-
-  const sheet = document.createElement("div");
-  sheet.className = `reader-page__turning-sheet reader-page__turning-sheet--${direction}`;
-  sheet.style.width = `${bounds.width}px`;
-  sheet.style.height = `${bounds.height}px`;
-  sheet.setAttribute("aria-hidden", "true");
-
-  const front = document.createElement("div");
-  front.className = "reader-page__turning-front";
-  const snapshot = currentPage.cloneNode(false);
-  snapshot.className = "reader-page__turning-media";
-  snapshot.style.width = "100%";
-  snapshot.style.height = "100%";
-
-  if (currentPage instanceof HTMLCanvasElement) {
-    snapshot.width = currentPage.width;
-    snapshot.height = currentPage.height;
-    const context = snapshot.getContext("2d");
-    if (!context) throw new Error("No se pudo preparar la animación de página.");
-    context.drawImage(currentPage, 0, 0);
-  } else {
-    snapshot.alt = "";
-  }
-
-  front.append(snapshot);
-  sheet.append(front);
-  return sheet;
-}
-
-function animatePageTurn(sheet) {
-  if (!sheet) return;
-  readerStage.append(sheet);
-  sheet.addEventListener("animationend", () => sheet.remove(), { once: true });
-  requestAnimationFrame(() => sheet.classList.add("is-turning"));
-}
-
 async function renderPdfPage(pageDescriptor, sequence) {
   const page = await pdfDocument.getPage(pageDescriptor.pdfPageNumber);
   if (sequence !== renderSequence) return;
@@ -271,11 +237,8 @@ async function renderImagePage(pageDescriptor, sequence) {
   readerStage.replaceChildren(image);
 }
 
-async function renderReaderPage(turnDirection = null) {
+async function renderReaderPage() {
   if (!pages.length || currentMode !== "hojear") return;
-  const turningSheet = turnDirection
-    ? createTurningSheet(turnDirection)
-    : null;
   const sequence = ++renderSequence;
   readerStage.replaceChildren(createLoadingPage());
   updateReaderControls();
@@ -288,7 +251,6 @@ async function renderReaderPage(turnDirection = null) {
     } else {
       await renderImagePage(pageDescriptor, sequence);
     }
-    if (sequence === renderSequence) animatePageTurn(turningSheet);
   } catch {
     if (sequence !== renderSequence) return;
     const error = document.createElement("p");
@@ -301,15 +263,9 @@ async function renderReaderPage(turnDirection = null) {
 function goToPage(index) {
   const nextIndex = Math.min(pages.length - 1, Math.max(0, index));
   if (nextIndex === currentPageIndex) return;
-  const turnDirection =
-    Math.abs(nextIndex - currentPageIndex) === 1
-      ? nextIndex > currentPageIndex
-        ? "next"
-        : "previous"
-      : null;
   currentPageIndex = nextIndex;
   readerViewport.scrollTo({ top: 0, left: 0 });
-  renderReaderPage(turnDirection);
+  renderReaderPage();
 }
 
 function setZoom(nextZoom) {
@@ -569,12 +525,46 @@ function createLayerLibrary() {
   });
 }
 
-function switchMode(nextMode) {
+async function initializeBook3D() {
+  if (book3dViewer) return book3dViewer;
+  if (!book3dInitialization) {
+    book3dInitialization = import("./libro-3d.js").then(({ createBook3DViewer }) =>
+      createBook3DViewer({
+        canvas: book3dCanvas,
+        pdfDocument,
+        onError(error) {
+          setStatus(error.message || "No se pudo pasar esta página.");
+        },
+        onPageChange(pageNumber, pageCount, isTurning) {
+          book3dPage.textContent = `${Math.min(pageNumber, pageCount)} / ${pageCount}`;
+          book3dPrevious.disabled = isTurning || pageNumber <= 1;
+          book3dNext.disabled = isTurning || pageNumber >= pageCount;
+          setStatus(
+            `${displayName(record)} · página ${Math.min(pageNumber, pageCount)} / ${pageCount}`,
+          );
+        },
+      }),
+    );
+  }
+
+  try {
+    book3dViewer = await book3dInitialization;
+    book3dError.hidden = true;
+    book3dCanvas.hidden = false;
+    return book3dViewer;
+  } catch (error) {
+    book3dInitialization = null;
+    throw error;
+  }
+}
+
+async function switchMode(nextMode) {
   const available = enabledModes(record);
   if (!available.includes(nextMode)) return;
   currentMode = nextMode;
   reader.hidden = nextMode !== "hojear";
   layersView.hidden = nextMode !== "superponer";
+  book3dView.hidden = nextMode !== "libro3d";
 
   modeButtons.forEach((button) => {
     const active = button.dataset.documentMode === nextMode;
@@ -585,9 +575,24 @@ function switchMode(nextMode) {
   const url = new URL(window.location.href);
   url.searchParams.set("vista", nextMode);
   window.history.replaceState(null, "", url);
+  if (nextMode !== "libro3d") book3dViewer?.setActive(false);
 
   if (nextMode === "hojear") {
     requestAnimationFrame(renderReaderPage);
+  } else if (nextMode === "libro3d") {
+    book3dError.hidden = true;
+    book3dCanvas.hidden = false;
+    setStatus("Preparando libro 3D…");
+    try {
+      book3dViewer = await initializeBook3D();
+      if (currentMode === "libro3d") book3dViewer.setActive(true);
+    } catch (error) {
+      book3dCanvas.hidden = true;
+      book3dError.hidden = false;
+      book3dError.textContent =
+        error.message || "No se pudo iniciar el visor tridimensional.";
+      setStatus(book3dError.textContent);
+    }
   } else {
     if (!layersInitialized) {
       createLayerLibrary();
@@ -598,6 +603,13 @@ function switchMode(nextMode) {
     }
     setStatus(`${displayName(record)} · composición por capas`);
   }
+}
+
+function turnBookPage(direction) {
+  if (!book3dViewer) return;
+  void book3dViewer.turn(direction).catch((error) => {
+    setStatus(error.message || "No se pudo pasar esta página.");
+  });
 }
 
 function moveSelectedLayer(direction) {
@@ -624,14 +636,17 @@ async function loadDocument() {
     if (!record || !enabledModes(record).length) {
       throw new Error("Este registro no tiene un visualizador habilitado.");
     }
-
     documentTitle.textContent = displayName(record);
     document.title = `${displayName(record)} — Muestra Total`;
     setStatus("Preparando páginas…");
     await preparePages(record);
+    if (enabledModes(record).includes("libro3d") && !pdfDocument) {
+      throw new Error("El visor Libro 3D necesita un PDF válido.");
+    }
 
     const available = enabledModes(record);
-    modeNavigation.hidden = available.length < 2;
+    modeNavigation.hidden =
+      available.length < 2 && !available.includes("libro3d");
     modeButtons.forEach((button) => {
       button.hidden = !available.includes(button.dataset.documentMode);
     });
@@ -643,6 +658,7 @@ async function loadDocument() {
     modeNavigation.hidden = true;
     reader.hidden = true;
     layersView.hidden = true;
+    book3dView.hidden = true;
     setStatus(error.message || "No se pudo cargar el documento.");
   }
 }
@@ -675,8 +691,18 @@ readerViewport.addEventListener("pointerup", (event) => {
 });
 
 modeButtons.forEach((button) => {
-  button.addEventListener("click", () => switchMode(button.dataset.documentMode));
+  button.addEventListener("click", () => {
+    void switchMode(button.dataset.documentMode);
+  });
 });
+
+book3dPrevious.addEventListener("click", () => {
+  turnBookPage("previous");
+});
+book3dNext.addEventListener("click", () => {
+  turnBookPage("next");
+});
+book3dReset.addEventListener("click", () => book3dViewer?.resetView());
 
 backButton.addEventListener("click", () => {
   let sameOriginReferrer = false;
@@ -719,6 +745,11 @@ layerRemove.addEventListener("click", () => {
 
 window.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  if (currentMode === "libro3d") {
+    if (event.key === "ArrowLeft") turnBookPage("previous");
+    if (event.key === "ArrowRight") turnBookPage("next");
+    return;
+  }
   if (currentMode !== "hojear") return;
   if (event.key === "ArrowLeft") goToPage(currentPageIndex - 1);
   if (event.key === "ArrowRight") goToPage(currentPageIndex + 1);
@@ -731,10 +762,12 @@ window.addEventListener("resize", () => {
   cancelAnimationFrame(resizeFrame);
   resizeFrame = requestAnimationFrame(() => {
     if (currentMode === "hojear") renderReaderPage();
+    if (currentMode === "libro3d") book3dViewer?.resize();
   });
 });
 
 window.addEventListener("pagehide", () => {
+  book3dViewer?.dispose();
   generatedObjectUrls.forEach((url) => URL.revokeObjectURL(url));
 });
 

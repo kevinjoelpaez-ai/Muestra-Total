@@ -8,7 +8,7 @@
       content="Visualizador de documentos del catálogo de Muestra Total."
     />
     <title>Documento — Muestra Total</title>
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
   <body class="document-page">
     <main class="document-shell">
@@ -23,7 +23,8 @@
         </div>
 
         <nav class="document-modes" aria-label="Visualización" data-document-modes>
-          <button type="button" data-document-mode="hojear">Libro 3D</button>
+          <button type="button" data-document-mode="hojear">Hojear</button>
+          <button type="button" data-document-mode="libro3d">Libro 3D</button>
           <button type="button" data-document-mode="superponer">
             Superponer capas
           </button>
@@ -48,9 +49,27 @@
 
         <div class="reader-layout">
           <aside class="reader-thumbnails" data-reader-thumbnails-panel hidden></aside>
-          <div class="reader-viewport" data-reader-viewport tabindex="0" aria-label="Libro. Usá las flechas para pasar las páginas">
+          <div class="reader-viewport" data-reader-viewport tabindex="0" aria-label="Documento. Usá las flechas para pasar las páginas">
             <div class="reader-page" data-reader-page-stage></div>
           </div>
+        </div>
+      </section>
+
+      <section class="document-book3d" data-book3d hidden>
+        <div class="book3d-toolbar" aria-label="Controles del libro 3D">
+          <button type="button" data-book3d-previous>Anterior</button>
+          <span data-book3d-page aria-live="polite">—</span>
+          <button type="button" data-book3d-next>Siguiente</button>
+          <p>Arrastrá el centro para rotar; los bordes pasan páginas.</p>
+          <button type="button" data-book3d-reset>Restablecer vista</button>
+        </div>
+        <div class="book3d-stage">
+          <canvas
+            data-book3d-canvas
+            tabindex="0"
+            aria-label="Libro tridimensional. Arrastrá para rotarlo y usá los bordes para pasar páginas."
+          ></canvas>
+          <p class="book3d-error" data-book3d-error role="alert" hidden></p>
         </div>
       </section>
 
@@ -112,6 +131,13 @@
       </p>
     </main>
 
-    <script type="module" src="documento.js?v=2"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="documento.js?v=3"></script>
   </body>
 </html>

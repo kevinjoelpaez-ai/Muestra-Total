@@ -228,13 +228,15 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
     return mirrored;
   }
 
-  function deformPage(geometry, basePositions, progress) {
+  function deformPage(geometry, basePositions, progress, direction) {
     const positions = geometry.attributes.position;
     const values = positions.array;
     const curl = Math.sin(Math.PI * progress) * 0.24;
 
     for (let index = 0; index < values.length; index += 3) {
-      const horizontal = (basePositions[index] + PAGE_WIDTH / 2) / PAGE_WIDTH;
+      const horizontal =
+        (direction === "next" ? basePositions[index] : -basePositions[index]) /
+        PAGE_WIDTH;
       values[index + 2] =
         basePositions[index + 2] + Math.sin(Math.PI * horizontal) * curl;
     }
@@ -245,11 +247,14 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
 
   function createTurningLeaf(frontTexture, backTexture, direction) {
     const group = new THREE.Group();
-    group.position.set(direction === "next" ? PAGE_WIDTH / 2 : -PAGE_WIDTH / 2, 0, 0.035);
+    group.position.set(0, 0, 0.035);
     book.add(group);
 
     const frontGeometry = new THREE.PlaneGeometry(PAGE_WIDTH, PAGE_HEIGHT, 32, 2);
     const backGeometry = frontGeometry.clone();
+    const pageOffset = direction === "next" ? PAGE_WIDTH / 2 : -PAGE_WIDTH / 2;
+    frontGeometry.translate(pageOffset, 0, 0);
+    backGeometry.translate(pageOffset, 0, 0);
     const frontBase = Float32Array.from(frontGeometry.attributes.position.array);
     const backBase = Float32Array.from(backGeometry.attributes.position.array);
 
@@ -399,11 +404,13 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
         activeTurn.leaf.frontGeometry,
         activeTurn.leaf.frontBase,
         progress,
+        activeTurn.direction,
       );
       deformPage(
         activeTurn.leaf.backGeometry,
         activeTurn.leaf.backBase,
         progress,
+        activeTurn.direction,
       );
       if (progress === 1) finishTurn();
     }

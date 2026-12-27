@@ -566,5 +566,28 @@
         "destino": "mt-0002"
       }
     ]
+  },
+  {
+    "id": "bitacora-2026-constelacion",
+    "titulo": "Bitacora 2026 - Constelacion",
+    "archivo": "contenido/documentos/bitacoras/bitacora-2026-constelacion.pdf",
+    "formato": "pdf",
+    "fecha": "2026",
+    "palabras": [
+      "2026",
+      "dibujo 4",
+      "dibujo",
+      "collage",
+      "sol",
+      "luna",
+      "foto",
+      "foto intervenida",
+      "paloma",
+      "buda",
+      "bitacora"
+    ],
+    "visualizacion": {
+      "libro3d": true
+    }
   }
 ]

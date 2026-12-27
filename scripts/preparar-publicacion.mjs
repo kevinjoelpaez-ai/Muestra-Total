@@ -17,9 +17,11 @@ if (
 const publicFiles = [
   "index.html",
   "explorar.html",
+  "documento.html",
   "styles.css",
   "script.js",
   "explorar.js",
+  "documento.js",
 ];
 const publicDirectories = ["contenido", "assets"];
 const publicProjects = [
@@ -52,6 +54,29 @@ for (const project of publicProjects) {
     path.join(outputDirectory, project.destination),
     { recursive: true },
   );
+}
+
+const pdfjsSource = path.join(projectDirectory, "node_modules", "pdfjs-dist");
+const pdfjsDestination = path.join(outputDirectory, "vendor", "pdfjs");
+
+if (!existsSync(pdfjsSource)) {
+  throw new Error("Falta PDF.js. Ejecutá npm install antes de preparar la publicación.");
+}
+
+await mkdir(pdfjsDestination, { recursive: true });
+await cp(
+  path.join(pdfjsSource, "build", "pdf.min.mjs"),
+  path.join(pdfjsDestination, "pdf.mjs"),
+);
+await cp(
+  path.join(pdfjsSource, "build", "pdf.worker.min.mjs"),
+  path.join(pdfjsDestination, "pdf.worker.mjs"),
+);
+
+for (const directory of ["cmaps", "standard_fonts", "wasm", "iccs"]) {
+  await cp(path.join(pdfjsSource, directory), path.join(pdfjsDestination, directory), {
+    recursive: true,
+  });
 }
 
 console.log("Publicación preparada en dist/");

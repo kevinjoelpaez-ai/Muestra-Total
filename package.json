@@ -4,5 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/preparar-publicacion.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }

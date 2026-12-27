@@ -138,6 +138,17 @@ function displayName(record) {
   return record.titulo || fileNameFromPath(record.archivo);
 }
 
+function hasDocumentViewer(record) {
+  return Boolean(record.visualizacion?.hojear || record.visualizacion?.superponer);
+}
+
+function documentUrl(record, mode) {
+  const url = new URL("documento.html", window.location.href);
+  url.searchParams.set("id", record.id);
+  if (mode) url.searchParams.set("origen", mode);
+  return url.href;
+}
+
 function normalizedWord(value) {
   return value
     .normalize("NFD")
@@ -368,11 +379,13 @@ function openRecord(record, { track = true, mode } = {}) {
 function createIndexEntry(record) {
   const item = document.createElement("li");
   const control = document.createElement(
-    record.formato === "experiencia" ? "a" : "button",
+    record.formato === "experiencia" || hasDocumentViewer(record) ? "a" : "button",
   );
 
   if (control instanceof HTMLAnchorElement) {
-    control.href = record.archivo;
+    control.href = hasDocumentViewer(record)
+      ? documentUrl(record, "indice")
+      : record.archivo;
     control.className = "index-link";
   } else {
     control.type = "button";

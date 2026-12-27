@@ -31,6 +31,48 @@
     ]
   },
   {
+    "id": "vpu-piezas-serie",
+    "titulo": "Piezas — Vuelta por el universo",
+    "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/",
+    "formato": "serie",
+    "paginas": [
+      "vpu-pieza-01",
+      "vpu-pieza-02",
+      "vpu-pieza-03",
+      "vpu-pieza-04",
+      "vpu-pieza-05",
+      "vpu-pieza-06",
+      "vpu-pieza-07",
+      "vpu-pieza-08",
+      "vpu-pieza-09",
+      "vpu-pieza-10",
+      "vpu-pieza-11",
+      "vpu-pieza-12",
+      "vpu-pieza-13",
+      "vpu-pieza-14",
+      "vpu-pieza-15",
+      "vpu-pieza-16",
+      "vpu-pieza-17"
+    ],
+    "visualizacion": {
+      "hojear": true,
+      "superponer": true
+    },
+    "palabras": [
+      "pintura",
+      "dibujo",
+      "serie",
+      "capas",
+      "archivo"
+    ],
+    "relaciones": [
+      {
+        "tipo": "parte_de",
+        "destino": "mt-0002"
+      }
+    ]
+  },
+  {
     "id": "vpu-pieza-01",
     "archivo": "proyectos/vuelta-por-el-universo/assets/pieza/Pieza (1).png",
     "formato": "imagen",

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Visualizador de documentos del catálogo de Muestra Total."
+    />
+    <title>Documento — Muestra Total</title>
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body class="document-page">
+    <main class="document-shell">
+      <header class="document-header">
+        <button class="document-header__back" type="button" data-document-back>
+          Volver
+        </button>
+
+        <div class="document-heading">
+          <span>Muestra Total</span>
+          <h1 data-document-title>Cargando documento…</h1>
+        </div>
+
+        <nav class="document-modes" aria-label="Visualización" data-document-modes>
+          <button type="button" data-document-mode="hojear">Hojear</button>
+          <button type="button" data-document-mode="superponer">
+            Superponer capas
+          </button>
+        </nav>
+      </header>
+
+      <section class="document-reader" data-reader hidden>
+        <div class="reader-toolbar" aria-label="Controles de lectura">
+          <button type="button" data-reader-previous aria-label="Página anterior">
+            Anterior
+          </button>
+          <span class="reader-toolbar__page" data-reader-page>1 / 1</span>
+          <button type="button" data-reader-next aria-label="Página siguiente">
+            Siguiente
+          </button>
+          <span class="reader-toolbar__separator" aria-hidden="true"></span>
+          <button type="button" data-reader-zoom-out aria-label="Alejar">−</button>
+          <button type="button" data-reader-zoom-reset>100%</button>
+          <button type="button" data-reader-zoom-in aria-label="Ampliar">+</button>
+          <button type="button" data-reader-thumbnails>Miniaturas</button>
+        </div>
+
+        <div class="reader-layout">
+          <aside class="reader-thumbnails" data-reader-thumbnails-panel hidden></aside>
+          <div class="reader-viewport" data-reader-viewport tabindex="0">
+            <div class="reader-page" data-reader-page-stage></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="document-layers" data-layers hidden>
+        <aside class="layers-library">
+          <div class="layers-panel__heading">
+            <h2>Páginas</h2>
+            <button type="button" data-layers-reset>Restablecer</button>
+          </div>
+          <div class="layers-library__list" data-layers-library></div>
+        </aside>
+
+        <div class="layers-workspace" data-layers-workspace aria-label="Área de composición">
+          <p class="layers-workspace__hint" data-layers-hint>
+            Elegí páginas y arrastralas para componer.
+          </p>
+        </div>
+
+        <aside class="layers-inspector">
+          <div class="layers-panel__heading">
+            <h2>Capas</h2>
+          </div>
+          <div class="layers-stack" data-layers-stack></div>
+
+          <div class="layer-controls" data-layer-controls hidden>
+            <p data-layer-selected></p>
+
+            <label>
+              <span>Opacidad</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="100"
+                data-layer-opacity
+              />
+            </label>
+
+            <label>
+              <span>Fusión</span>
+              <select data-layer-blend>
+                <option value="normal">Normal</option>
+                <option value="multiply">Multiplicar</option>
+              </select>
+            </label>
+
+            <div class="layer-controls__actions">
+              <button type="button" data-layer-toggle>Ocultar</button>
+              <button type="button" data-layer-forward>Subir</button>
+              <button type="button" data-layer-backward>Bajar</button>
+              <button type="button" data-layer-remove>Quitar</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <p class="document-status" data-document-status aria-live="polite">
+        Cargando catálogo…
+      </p>
+    </main>
+
+    <script type="module" src="documento.js?v=1"></script>
+  </body>
+</html>

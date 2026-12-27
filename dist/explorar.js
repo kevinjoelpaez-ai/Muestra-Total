@@ -23,6 +23,17 @@ function displayName(record) {
   return record.titulo || fileNameFromPath(record.archivo);
 }
 
+function hasDocumentViewer(record) {
+  return Boolean(record.visualizacion?.hojear || record.visualizacion?.superponer);
+}
+
+function openDocumentViewer(record, mode) {
+  const url = new URL("documento.html", window.location.href);
+  url.searchParams.set("id", record.id);
+  url.searchParams.set("origen", mode);
+  window.location.assign(url);
+}
+
 function normalizedWord(value) {
   return value
     .normalize("NFD")
@@ -134,6 +145,11 @@ function createRecordButton(record) {
 
   button.append(name, summary);
   button.addEventListener("click", () => {
+    if (hasDocumentViewer(record)) {
+      openDocumentViewer(record, "deriva");
+      return;
+    }
+
     navigate({ type: "record", id: record.id, mode: "deriva" });
   });
 
@@ -171,6 +187,11 @@ function createRelatedButton(record) {
 
   button.append(name, summary);
   button.addEventListener("click", () => {
+    if (hasDocumentViewer(record)) {
+      openDocumentViewer(record, "deriva");
+      return;
+    }
+
     navigate({ type: "record", id: record.id, mode: "deriva" });
   });
 
@@ -270,6 +291,11 @@ function renderRecordView(view) {
 
   if (!record) {
     navigate({ type: "word", word: randomCatalogWord(), mode: "deriva" }, { track: false });
+    return;
+  }
+
+  if (hasDocumentViewer(record)) {
+    openDocumentViewer(record, view.mode);
     return;
   }
 

@@ -71,32 +71,6 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
     return mesh;
   }
 
-  const pageCenters = [-PAGE_WIDTH / 2, PAGE_WIDTH / 2];
-  for (const x of pageCenters) {
-    addBox(
-      new THREE.BoxGeometry(PAGE_WIDTH + 0.2, PAGE_HEIGHT + 0.22, 0.16),
-      coverMaterial,
-      x,
-      0,
-      -0.25,
-    );
-    addBox(
-      new THREE.BoxGeometry(PAGE_WIDTH - 0.08, PAGE_HEIGHT - 0.08, 0.14),
-      pageBlockMaterial,
-      x,
-      0,
-      -0.09,
-    );
-  }
-
-  addBox(
-    new THREE.BoxGeometry(0.24, PAGE_HEIGHT + 0.22, 0.19),
-    coverMaterial,
-    0,
-    0,
-    -0.23,
-  );
-
   function createPaperTexture() {
     const paper = document.createElement("canvas");
     paper.width = PAGE_TEXTURE_WIDTH;
@@ -115,6 +89,50 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
   const blankTexture = createPaperTexture();
   const textureCache = new Map();
   const textureJobs = new Map();
+
+  function createCover(x) {
+    const coverFaceMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.78,
+      metalness: 0.02,
+      map: blankTexture,
+    });
+    const cover = new THREE.Mesh(
+      new THREE.BoxGeometry(PAGE_WIDTH + 0.2, PAGE_HEIGHT + 0.22, 0.16),
+      [
+        coverMaterial,
+        coverMaterial,
+        coverMaterial,
+        coverMaterial,
+        coverFaceMaterial,
+        coverFaceMaterial,
+      ],
+    );
+    cover.position.set(x, 0, -0.25);
+    book.add(cover);
+    return coverFaceMaterial;
+  }
+
+  const backCoverMaterial = createCover(-PAGE_WIDTH / 2);
+  const frontCoverMaterial = createCover(PAGE_WIDTH / 2);
+
+  for (const x of [-PAGE_WIDTH / 2, PAGE_WIDTH / 2]) {
+    addBox(
+      new THREE.BoxGeometry(PAGE_WIDTH - 0.08, PAGE_HEIGHT - 0.08, 0.14),
+      pageBlockMaterial,
+      x,
+      0,
+      -0.09,
+    );
+  }
+
+  addBox(
+    new THREE.BoxGeometry(0.24, PAGE_HEIGHT + 0.22, 0.19),
+    coverMaterial,
+    0,
+    0,
+    -0.23,
+  );
 
   async function renderPdfTexture(pageNumber) {
     const pdfPage = await pdfDocument.getPage(pageNumber);
@@ -178,6 +196,8 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
 
   function pruneTextureCache() {
     const keep = new Set([
+      1,
+      pdfDocument.numPages,
       currentPage - 2,
       currentPage - 1,
       currentPage,
@@ -219,15 +239,6 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
   let activeTurn = null;
   let frameHandle = null;
 
-  function mirroredTexture(texture) {
-    const mirrored = texture.clone();
-    mirrored.wrapS = THREE.ClampToEdgeWrapping;
-    mirrored.repeat.x = -1;
-    mirrored.offset.x = 1;
-    mirrored.needsUpdate = true;
-    return mirrored;
-  }
-
   function deformPage(geometry, basePositions, progress, direction) {
     const positions = geometry.attributes.position;
     const values = positions.array;
@@ -255,6 +266,20 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
     const pageOffset = direction === "next" ? PAGE_WIDTH / 2 : -PAGE_WIDTH / 2;
     frontGeometry.translate(pageOffset, 0, 0);
     backGeometry.translate(pageOffset, 0, 0);
+    backGeometry.translate(0, 0, -0.012);
+    const backIndices = backGeometry.index.array;
+    for (let index = 0; index < backIndices.length; index += 3) {
+      const secondIndex = backIndices[index + 1];
+      backIndices[index + 1] = backIndices[index + 2];
+      backIndices[index + 2] = secondIndex;
+    }
+    backGeometry.index.needsUpdate = true;
+    const backUvs = backGeometry.attributes.uv;
+    for (let index = 0; index < backUvs.count; index += 1) {
+      backUvs.setX(index, 1 - backUvs.getX(index));
+    }
+    backUvs.needsUpdate = true;
+    backGeometry.computeVertexNormals();
     const frontBase = Float32Array.from(frontGeometry.attributes.position.array);
     const backBase = Float32Array.from(backGeometry.attributes.position.array);
 
@@ -262,16 +287,13 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
       map: frontTexture,
       side: THREE.FrontSide,
     });
-    const backMap = mirroredTexture(backTexture);
     const backMaterial = new THREE.MeshBasicMaterial({
-      map: backMap,
+      map: backTexture,
       side: THREE.FrontSide,
     });
 
     const front = new THREE.Mesh(frontGeometry, frontMaterial);
     const back = new THREE.Mesh(backGeometry, backMaterial);
-    back.rotation.y = Math.PI;
-    back.position.z = -0.012;
     group.add(front, back);
 
     return {
@@ -282,7 +304,6 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
       backBase,
       frontMaterial,
       backMaterial,
-      backMap,
     };
   }
 
@@ -292,7 +313,6 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
     leaf.backGeometry.dispose();
     leaf.frontMaterial.dispose();
     leaf.backMaterial.dispose();
-    leaf.backMap.dispose();
   }
 
   function finishTurn() {
@@ -488,6 +508,11 @@ export async function createBook3DViewer({ canvas, pdfDocument, onPageChange, on
   resizeObserver.observe(canvas.parentElement);
 
   const firstTexture = await getPageTexture(1);
+  const lastTexture = await getPageTexture(pdfDocument.numPages);
+  frontCoverMaterial.map = firstTexture;
+  frontCoverMaterial.needsUpdate = true;
+  backCoverMaterial.map = lastTexture;
+  backCoverMaterial.needsUpdate = true;
   setPageTexture(rightPage, firstTexture);
   onPageChange(currentPage, pdfDocument.numPages, false);
   resize();
